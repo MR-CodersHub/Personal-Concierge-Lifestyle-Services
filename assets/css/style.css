@@ -1,0 +1,917 @@
+/* ==========================================================================
+   EliteAssist – Design System & Section Styles
+   Master Reference: St Bernards Editorial Aesthetic
+   ========================================================================== */
+
+:root {
+  /* Light Mode Palette */
+  --ea-bg-white: #ffffff;
+  --ea-bg-ivory: #fbf7f4;
+  --ea-bg-blush: #f6efe9;
+  --ea-bg-blush-alt: #f3eae3;
+  --ea-bg-footer: #252627;
+  --ea-bg-footer-bottom: #1e1f20;
+
+  --ea-text-primary: #2d2a26;
+  --ea-text-secondary: #625c56;
+  --ea-text-muted: #8a827a;
+  --ea-text-light: #f5f1ed;
+
+  --ea-gold: #b8955a;
+  --ea-gold-hover: #9f7d45;
+  --ea-gold-light: #d7be92;
+  --ea-gold-soft: rgba(184, 149, 90, 0.28);
+
+  --ea-border-light: rgba(184, 149, 90, 0.26);
+  --ea-border-subtle: rgba(45, 42, 38, 0.08);
+  --ea-watermark: rgba(184, 149, 90, 0.075);
+
+  --ea-shadow-card: 0 12px 34px rgba(45, 36, 26, 0.06);
+  --ea-shadow-panel: 0 18px 48px rgba(34, 26, 18, 0.09);
+
+  /* Typography */
+  --ea-font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --ea-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Transitions */
+  --ea-transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark Mode Palette (preserves layout, shapes, gold accents, contrast) */
+[data-theme='dark'] {
+  --ea-bg-white: #171615;
+  --ea-bg-ivory: #1d1b19;
+  --ea-bg-blush: #221f1c;
+  --ea-bg-blush-alt: #272320;
+  --ea-bg-footer: #111110;
+  --ea-bg-footer-bottom: #0b0b0a;
+
+  --ea-text-primary: #f2ece6;
+  --ea-text-secondary: #ccc3ba;
+  --ea-text-muted: #9e958c;
+  --ea-text-light: #f5f1ed;
+
+  --ea-gold: #c8a468;
+  --ea-gold-hover: #dbb87e;
+  --ea-gold-light: #e3c898;
+  --ea-gold-soft: rgba(200, 164, 104, 0.3);
+
+  --ea-border-light: rgba(200, 164, 104, 0.28);
+  --ea-border-subtle: rgba(255, 255, 255, 0.08);
+  --ea-watermark: rgba(200, 164, 104, 0.05);
+
+  --ea-shadow-card: 0 14px 36px rgba(0, 0, 0, 0.35);
+  --ea-shadow-panel: 0 20px 50px rgba(0, 0, 0, 0.48);
+}
+
+/* Base Reset & Global Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--ea-font-sans);
+  color: var(--ea-text-primary);
+  background-color: var(--ea-bg-ivory);
+  padding-top: 72px;
+  line-height: 1.7;
+  font-size: 15px;
+  font-weight: 400;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6,
+.ea-serif-heading {
+  font-family: var(--ea-font-serif);
+  font-weight: 400;
+  color: var(--ea-text-primary);
+  letter-spacing: 0.01em;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.section-blush {
+  background-color: var(--ea-bg-blush);
+  position: relative;
+}
+
+.section-white {
+  background-color: var(--ea-bg-white);
+  position: relative;
+}
+
+.ea-eyebrow {
+  font-family: var(--ea-font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ea-gold);
+}
+
+.ea-section-title {
+  font-family: var(--ea-font-serif);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--ea-text-primary);
+}
+
+.ea-lead {
+  font-size: 0.94rem;
+  color: var(--ea-text-secondary);
+  line-height: 1.8;
+}
+
+/* ==========================================================================
+   SECTION 01 – Hero Header (Unified SVG Curve, 700px Desktop Height, Subtle Dark Overlay)
+   ========================================================================== */
+.ea-hero-section {
+  background-color: var(--ea-bg-blush);
+  padding: 0 18px;
+  position: relative;
+}
+
+.ea-hero-wrapper {
+  position: relative;
+  max-width: 1480px;
+  height: 700px;
+  margin: 0 auto;
+}
+
+.ea-hero-media-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: url(#ea-hero-clip);
+  -webkit-clip-path: url(#ea-hero-clip);
+  background-color: #2c2621;
+}
+
+.ea-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+  filter: brightness(0.84) contrast(1.03);
+  transition: transform 1.2s ease;
+}
+
+.ea-hero-wrapper:hover .ea-hero-img {
+  transform: scale(1.015);
+}
+
+.ea-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 15, 12, 0.16) 0%,
+    rgba(18, 15, 12, 0.24) 52%,
+    rgba(18, 15, 12, 0.38) 100%
+  );
+  pointer-events: none;
+}
+
+[data-theme='dark'] .ea-hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 12, 10, 0.28) 0%,
+    rgba(14, 12, 10, 0.36) 52%,
+    rgba(14, 12, 10, 0.52) 100%
+  );
+}
+
+/* Decorative Gold Border Sharing Exact Same Geometry as #ea-hero-clip */
+.ea-hero-border-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ea-hero-content {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem 4.2rem;
+}
+
+.ea-hero-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+  margin-bottom: 0.65rem;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.32);
+}
+
+.ea-hero-title {
+  font-family: var(--ea-font-serif);
+  font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: #ffffff;
+  max-width: 760px;
+  margin-bottom: 0.85rem;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.ea-hero-subtitle {
+  font-size: clamp(0.9rem, 1.1vw, 1.02rem);
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 540px;
+  margin-bottom: 1.65rem;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.32);
+}
+
+.ea-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   SECTION 02 – About EliteAssist
+   ========================================================================== */
+.ea-about-section {
+  background-color: var(--ea-bg-blush);
+  padding: 3.5rem 0 2.5rem;
+  position: relative;
+  overflow: visible;
+  z-index: 2;
+}
+
+.ea-watermark-text {
+  position: absolute;
+  font-family: var(--ea-font-serif);
+  font-size: clamp(5.5rem, 12vw, 10.5rem);
+  font-weight: 400;
+  color: var(--ea-watermark);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.ea-watermark-about {
+  top: 0.25rem;
+  left: 6%;
+}
+
+[dir='rtl'] .ea-watermark-about {
+  left: auto;
+  right: 6%;
+}
+
+.ea-about-content {
+  position: relative;
+  z-index: 2;
+  max-width: 440px;
+  padding-bottom: 1.5rem;
+}
+
+.ea-about-visual {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+}
+
+.ea-diamond-frame {
+  width: clamp(330px, 37vw, 510px);
+  aspect-ratio: 1 / 1;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  -webkit-clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  overflow: hidden;
+  background-color: var(--ea-bg-ivory);
+  box-shadow: var(--ea-shadow-panel);
+}
+
+.ea-diamond-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform var(--ea-transition);
+}
+
+.ea-diamond-frame:hover img {
+  transform: scale(1.05);
+}
+
+.ea-diamond-ornament {
+  width: 144px;
+  height: 144px;
+  margin-top: -70px;
+  margin-bottom: -52px;
+  position: relative;
+  z-index: 4;
+  color: var(--ea-gold);
+}
+
+/* ==========================================================================
+   SECTION 03 – Large Lifestyle Image (Full-width Estate + Soft Top & Bottom Blend)
+   ========================================================================== */
+.ea-estate-section {
+  position: relative;
+  background-color: var(--ea-bg-blush);
+  padding: 0;
+  margin-top: -3.5rem;
+  z-index: 1;
+}
+
+.ea-estate-media {
+  position: relative;
+  width: 100%;
+  height: clamp(340px, 48vw, 590px);
+  overflow: hidden;
+}
+
+.ea-estate-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.ea-estate-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--ea-bg-blush) 0%,
+    rgba(246, 239, 233, 0.78) 12%,
+    rgba(246, 239, 233, 0) 30%,
+    rgba(246, 239, 233, 0) 56%,
+    rgba(246, 239, 233, 0.76) 82%,
+    var(--ea-bg-blush) 100%
+  );
+  pointer-events: none;
+}
+
+[data-theme='dark'] .ea-estate-fade {
+  background: linear-gradient(
+    to bottom,
+    var(--ea-bg-blush) 0%,
+    rgba(34, 31, 28, 0.78) 12%,
+    rgba(34, 31, 28, 0) 30%,
+    rgba(34, 31, 28, 0) 56%,
+    rgba(34, 31, 28, 0.76) 82%,
+    var(--ea-bg-blush) 100%
+  );
+}
+
+/* ==========================================================================
+   SECTION 04 – Our Commitment (3 Cards with Corner Brackets)
+   ========================================================================== */
+.ea-commitment-section {
+  background-color: var(--ea-bg-blush);
+  padding: 4.5rem 0 5.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ea-watermark-services {
+  top: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.ea-commitment-card {
+  position: relative;
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-border-subtle);
+  padding: 2.6rem 1.9rem 2.3rem;
+  text-align: center;
+  height: 100%;
+  box-shadow: var(--ea-shadow-card);
+  transition: transform var(--ea-transition), box-shadow var(--ea-transition);
+}
+
+.ea-commitment-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ea-shadow-panel);
+}
+
+.ea-card-icon {
+  font-size: 1.95rem;
+  color: var(--ea-gold);
+  margin-bottom: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ea-card-title {
+  font-family: var(--ea-font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+  color: var(--ea-text-primary);
+}
+
+.ea-card-desc {
+  font-size: 0.87rem;
+  color: var(--ea-text-secondary);
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   SECTION 05 – Discover Our Experiences (5-Image Collage Gallery)
+   ========================================================================== */
+.ea-experiences-section {
+  background-color: var(--ea-bg-white);
+  padding: 5.5rem 0;
+}
+
+.ea-collage-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.ea-collage-item {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ea-bg-blush);
+}
+
+.ea-collage-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ea-collage-item:hover img {
+  transform: scale(1.06);
+}
+
+/* Exact 5-photo asymmetric collage matching reference */
+.ea-collage-1 {
+  grid-column: span 5;
+  height: 235px;
+}
+.ea-collage-2 {
+  grid-column: span 4;
+  height: 235px;
+}
+.ea-collage-3 {
+  grid-column: span 3;
+  height: 235px;
+}
+.ea-collage-4 {
+  grid-column: span 5;
+  height: 235px;
+}
+.ea-collage-5 {
+  grid-column: span 7;
+  height: 235px;
+}
+
+.ea-collage-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.4rem 1rem 0.7rem;
+  background: linear-gradient(to top, rgba(22, 18, 15, 0.68), transparent);
+  color: #fff;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.ea-collage-item:hover .ea-collage-caption {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   VIRTUAL PROPERTY EXPLORATION PROMO
+   ========================================================================== */
+.ea-virtual-promo-section {
+  background-color: var(--ea-bg-ivory);
+  padding: 5.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.ea-virtual-content {
+  max-width: 470px;
+}
+
+.ea-virtual-diamond {
+  width: 20px;
+  height: 20px;
+  color: var(--ea-gold);
+  flex-shrink: 0;
+  animation: eaSlowOrbit 14s linear infinite;
+}
+
+@keyframes eaSlowOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ea-virtual-rule {
+  width: 52px;
+  height: 1px;
+  background-color: var(--ea-gold);
+}
+
+.ea-virtual-secondary-link {
+  font-family: var(--ea-font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ea-text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ea-gold-soft);
+  padding-bottom: 2px;
+  transition: color var(--ea-transition), border-color var(--ea-transition);
+}
+
+.ea-virtual-secondary-link:hover {
+  color: var(--ea-gold);
+  border-color: var(--ea-gold);
+}
+
+[dir='rtl'] .ea-virtual-secondary-link .bi-arrow-right {
+  display: inline-block;
+  transform: rotate(180deg);
+}
+
+.ea-virtual-visual {
+  position: relative;
+  padding: 0 1.25rem 3rem 3rem;
+}
+
+[dir='rtl'] .ea-virtual-visual {
+  padding: 0 3rem 3rem 1.25rem;
+}
+
+.ea-virtual-offset-border {
+  position: absolute;
+  top: 18px;
+  left: 4.25rem;
+  right: 0;
+  bottom: 1.75rem;
+  border: 1px solid var(--ea-gold-soft);
+  pointer-events: none;
+  z-index: 1;
+}
+
+[dir='rtl'] .ea-virtual-offset-border {
+  left: 0;
+  right: 4.25rem;
+}
+
+.ea-virtual-primary {
+  position: relative;
+  height: 430px;
+  overflow: hidden;
+  box-shadow: var(--ea-shadow-panel);
+  z-index: 2;
+}
+
+.ea-virtual-primary img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ea-virtual-visual:hover .ea-virtual-primary img {
+  transform: scale(1.03);
+}
+
+.ea-virtual-secondary {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 44%;
+  height: 205px;
+  overflow: hidden;
+  border: 4px solid var(--ea-bg-white);
+  box-shadow: var(--ea-shadow-panel);
+  z-index: 3;
+  will-change: transform;
+  transition: box-shadow var(--ea-transition);
+}
+
+[dir='rtl'] .ea-virtual-secondary {
+  left: auto;
+  right: 0;
+}
+
+.ea-virtual-secondary img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.ea-virtual-secondary:hover img {
+  transform: scale(1.05);
+}
+
+.ea-virtual-badge {
+  position: absolute;
+  top: 22px;
+  right: 2.25rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-gold);
+  color: var(--ea-text-primary);
+  padding: 0.5rem 0.95rem;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: var(--ea-shadow-card);
+}
+
+[dir='rtl'] .ea-virtual-badge {
+  right: auto;
+  left: 2.25rem;
+}
+
+.ea-virtual-orbit {
+  color: var(--ea-gold);
+  font-size: 0.9rem;
+  display: inline-flex;
+  animation: eaSlowOrbit 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ea-virtual-diamond,
+  .ea-virtual-orbit {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   SECTION 06 – Lifestyle Assistance Feature (Overlapping Panel)
+   ========================================================================== */
+.ea-feature-section {
+  background-color: var(--ea-bg-blush);
+  padding: 5.5rem 0;
+}
+
+.ea-overlap-wrapper {
+  display: flex;
+  align-items: center;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.ea-overlap-media {
+  flex: 0 0 58%;
+  height: 410px;
+  overflow: hidden;
+  box-shadow: var(--ea-shadow-card);
+}
+
+.ea-overlap-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s ease;
+}
+
+.ea-overlap-wrapper:hover .ea-overlap-media img {
+  transform: scale(1.03);
+}
+
+.ea-overlap-panel {
+  flex: 0 0 50%;
+  margin-left: -8%;
+  background-color: var(--ea-bg-white);
+  padding: 3.2rem 2.8rem;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--ea-shadow-panel);
+  text-align: center;
+}
+
+[dir='rtl'] .ea-overlap-panel {
+  margin-left: 0;
+  margin-right: -8%;
+}
+
+/* ==========================================================================
+   SECTION 07 – Premium Lifestyle Banner
+   ========================================================================== */
+.ea-living-banner-section {
+  background-color: var(--ea-bg-blush);
+  padding-bottom: 4.5rem;
+}
+
+.ea-living-banner-media {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 42vw, 480px);
+  overflow: hidden;
+}
+
+.ea-living-banner-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.ea-living-banner-panel {
+  position: relative;
+  z-index: 3;
+  max-width: 640px;
+  margin: -115px auto 0;
+  background-color: var(--ea-bg-white);
+  padding: 2.7rem 2.5rem;
+  text-align: center;
+  box-shadow: var(--ea-shadow-panel);
+}
+
+/* ==========================================================================
+   SECTION 08 – Testimonials (5 Cards in Horizontal Row on Desktop)
+   ========================================================================== */
+.ea-testimonials-section {
+  background-color: var(--ea-bg-blush);
+  padding: 3.5rem 0 5rem;
+}
+
+.ea-testimonials-track-wrap {
+  position: relative;
+}
+
+.ea-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.ea-testimonial-card {
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-border-light);
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--ea-shadow-card);
+  transition: transform var(--ea-transition), border-color var(--ea-transition);
+}
+
+.ea-testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ea-gold);
+}
+
+.ea-stars {
+  color: var(--ea-gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.85rem;
+}
+
+.ea-testimonial-quote {
+  font-size: 0.8rem;
+  color: var(--ea-text-secondary);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+
+.ea-testimonial-author {
+  font-family: var(--ea-font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ea-text-primary);
+  margin-bottom: 0.1rem;
+}
+
+.ea-testimonial-role {
+  font-size: 0.72rem;
+  color: var(--ea-text-muted);
+  letter-spacing: 0.04em;
+}
+
+.ea-carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2rem;
+}
+
+.ea-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background-color: var(--ea-gold-soft);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+  cursor: pointer;
+}
+
+.ea-dot.active {
+  background-color: var(--ea-gold);
+  transform: scale(1.25);
+}
+
+/* ==========================================================================
+   SECTION 09 – Final CTA Banner
+   ========================================================================== */
+.ea-final-cta-section {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--ea-bg-blush);
+}
+
+.ea-final-cta-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.ea-final-cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(246, 239, 233, 0.96) 0%,
+    rgba(246, 239, 233, 0.78) 38%,
+    rgba(246, 239, 233, 0.25) 100%
+  );
+}
+
+[data-theme='dark'] .ea-final-cta-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(23, 22, 21, 0.94) 0%,
+    rgba(23, 22, 21, 0.76) 40%,
+    rgba(23, 22, 21, 0.35) 100%
+  );
+}
+
+.ea-final-cta-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 4.5rem 1.5rem 3rem;
+  max-width: 680px;
+}
+
+/* ==========================================================================
+   Scroll Reveal Animation
+   ========================================================================== */
+.ea-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ea-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.placeholder-page {
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+}

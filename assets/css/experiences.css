@@ -1,0 +1,373 @@
+/* ==========================================================================
+   EliteAssist – Experiences Page Styles
+   ========================================================================== */
+
+/* Introduction Section */
+.ea-exp-intro {
+  background-color: var(--ea-bg-blush);
+  padding: 4.8rem 0 5.2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Signature Virtual Property Exploration */
+.ea-signature-vt {
+  background-color: var(--ea-bg-white);
+  padding: 5.5rem 0;
+  position: relative;
+}
+
+.ea-vt-banner-box {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--ea-shadow-panel);
+  height: 460px;
+}
+
+.ea-vt-banner-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s ease;
+}
+
+.ea-vt-banner-box:hover img {
+  transform: scale(1.03);
+}
+
+.ea-vt-banner-badge {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-gold);
+  color: var(--ea-text-primary);
+  padding: 0.5rem 1rem;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+[dir='rtl'] .ea-vt-banner-badge {
+  left: auto;
+  right: 22px;
+}
+
+/* ==========================================================================
+   Property Gallery & Category Filters
+   ========================================================================== */
+.ea-properties-section {
+  background-color: var(--ea-bg-blush);
+  padding: 5.5rem 0;
+}
+
+.ea-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: 3rem;
+}
+
+.ea-filter-btn {
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-border-light);
+  color: var(--ea-text-secondary);
+  font-family: var(--ea-font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.05rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.ea-filter-btn:hover,
+.ea-filter-btn.is-active {
+  background-color: var(--ea-gold);
+  border-color: var(--ea-gold);
+  color: #ffffff;
+}
+
+/* Asymmetric Property Gallery Grid */
+.ea-property-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+.ea-property-card {
+  grid-column: span 4;
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--ea-shadow-card);
+  transition: transform var(--ea-transition), box-shadow var(--ea-transition), opacity 0.3s ease;
+}
+
+/* Asymmetric featured spans on 1st and 4th cards */
+.ea-property-card.is-featured {
+  grid-column: span 8;
+}
+
+.ea-property-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ea-shadow-panel);
+}
+
+.ea-property-media {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+}
+
+.ea-property-card.is-featured .ea-property-media {
+  height: 330px;
+}
+
+.ea-property-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ea-property-card:hover .ea-property-media img {
+  transform: scale(1.05);
+}
+
+.ea-property-status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-gold-soft);
+  color: var(--ea-text-primary);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.7rem;
+}
+
+.ea-property-status.is-live {
+  border-color: var(--ea-gold);
+  color: var(--ea-gold);
+}
+
+.ea-property-body {
+  padding: 1.75rem 1.65rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.ea-property-meta {
+  font-size: 0.74rem;
+  color: var(--ea-text-muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.85rem;
+}
+
+.ea-property-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ea-btn-disabled-tour {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Curated Lifestyle Experiences (5 Asymmetric Cards)
+   ========================================================================== */
+.ea-curated-section {
+  background-color: var(--ea-bg-white);
+  padding: 5.5rem 0;
+}
+
+.ea-curated-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem;
+}
+
+.ea-curated-item {
+  position: relative;
+  overflow: hidden;
+  min-height: 310px;
+  display: flex;
+  align-items: flex-end;
+  background-color: #25211d;
+}
+
+.ea-curated-item.ea-curated-1 { grid-column: span 7; min-height: 360px; }
+.ea-curated-item.ea-curated-2 { grid-column: span 5; min-height: 360px; }
+.ea-curated-item.ea-curated-3 { grid-column: span 4; }
+.ea-curated-item.ea-curated-4 { grid-column: span 4; }
+.ea-curated-item.ea-curated-5 { grid-column: span 4; }
+
+.ea-curated-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ea-curated-item:hover img {
+  transform: scale(1.06);
+}
+
+.ea-curated-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(18, 15, 12, 0.82) 0%,
+    rgba(18, 15, 12, 0.32) 55%,
+    rgba(18, 15, 12, 0.08) 100%
+  );
+}
+
+.ea-curated-content {
+  position: relative;
+  z-index: 2;
+  padding: 1.75rem;
+  color: #ffffff;
+}
+
+.ea-curated-content h3 {
+  font-family: var(--ea-font-serif);
+  font-size: 1.55rem;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
+}
+
+.ea-curated-content p {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 0.9rem;
+}
+
+/* ==========================================================================
+   Experience Highlight Showcase (1 Large + 2 Overlapping Interiors)
+   ========================================================================== */
+.ea-highlight-section {
+  background-color: var(--ea-bg-blush);
+  padding: 5.5rem 0;
+  overflow: hidden;
+}
+
+.ea-highlight-mosaic {
+  position: relative;
+  padding: 2rem 2.5rem 2.5rem;
+}
+
+.ea-highlight-main {
+  height: 450px;
+  overflow: hidden;
+  box-shadow: var(--ea-shadow-panel);
+  position: relative;
+  z-index: 1;
+}
+
+.ea-highlight-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ea-highlight-sub-1 {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 34%;
+  height: 195px;
+  overflow: hidden;
+  border: 4px solid var(--ea-bg-white);
+  box-shadow: var(--ea-shadow-panel);
+  z-index: 2;
+}
+
+.ea-highlight-sub-2 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 36%;
+  height: 205px;
+  overflow: hidden;
+  border: 4px solid var(--ea-bg-white);
+  box-shadow: var(--ea-shadow-panel);
+  z-index: 2;
+}
+
+.ea-highlight-sub-1 img,
+.ea-highlight-sub-2 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Responsive Rules
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .ea-property-card,
+  .ea-property-card.is-featured {
+    grid-column: span 6;
+  }
+
+  .ea-curated-item.ea-curated-1,
+  .ea-curated-item.ea-curated-2,
+  .ea-curated-item.ea-curated-3,
+  .ea-curated-item.ea-curated-4,
+  .ea-curated-item.ea-curated-5 {
+    grid-column: span 6;
+  }
+
+  .ea-vt-banner-box {
+    height: 340px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ea-property-card,
+  .ea-property-card.is-featured,
+  .ea-curated-item.ea-curated-1,
+  .ea-curated-item.ea-curated-2,
+  .ea-curated-item.ea-curated-3,
+  .ea-curated-item.ea-curated-4,
+  .ea-curated-item.ea-curated-5 {
+    grid-column: span 12;
+    min-height: 270px;
+  }
+
+  .ea-highlight-mosaic {
+    padding: 0;
+  }
+
+  .ea-highlight-main {
+    height: 270px;
+  }
+
+  .ea-highlight-sub-1,
+  .ea-highlight-sub-2 {
+    position: static;
+    width: 100%;
+    height: 190px;
+    margin-top: 1rem;
+  }
+}

@@ -1,0 +1,169 @@
+/* ==========================================================================
+   EliteAssist – Reusable Membership Details Page Styles
+   ========================================================================== */
+
+.ea-md-hero-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--ea-gold-light);
+  padding: 0.45rem 1.25rem;
+  margin-bottom: 1.4rem;
+  color: #ffffff;
+}
+
+.ea-md-hero-price strong {
+  font-family: var(--ea-font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+.ea-md-hero-price span {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Plan Overview Section */
+.ea-md-overview {
+  background-color: var(--ea-bg-blush);
+  padding: 5.2rem 0;
+}
+
+.ea-md-meta-box {
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-border-light);
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.ea-md-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--ea-border-subtle);
+  font-size: 0.85rem;
+}
+
+.ea-md-meta-row:last-child {
+  border-bottom: none;
+}
+
+.ea-md-meta-label {
+  color: var(--ea-text-muted);
+}
+
+.ea-md-meta-val {
+  color: var(--ea-text-primary);
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Complete Benefits Categories */
+.ea-md-benefits {
+  background-color: var(--ea-bg-white);
+  padding: 5.2rem 0;
+}
+
+.ea-md-cat-card {
+  background-color: var(--ea-bg-ivory);
+  border: 1px solid var(--ea-border-subtle);
+  padding: 2.2rem 1.85rem;
+  height: 100%;
+  box-shadow: var(--ea-shadow-card);
+}
+
+/* Allowance Transparency */
+.ea-md-allowance {
+  background-color: var(--ea-bg-blush);
+  padding: 5.2rem 0;
+}
+
+.ea-md-allowance-card {
+  background-color: var(--ea-bg-white);
+  border-top: 2px solid var(--ea-gold);
+  padding: 1.9rem 1.7rem;
+  height: 100%;
+  box-shadow: var(--ea-shadow-card);
+}
+
+/* Ideal For Banner */
+.ea-md-ideal {
+  background-color: var(--ea-bg-white);
+  padding: 4.5rem 0;
+}
+
+.ea-md-ideal-box {
+  background-color: var(--ea-bg-ivory);
+  border: 1px solid var(--ea-border-light);
+  padding: 3rem 2.5rem;
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+  box-shadow: var(--ea-shadow-panel);
+}
+
+/* Interactive Pricing & Billing Card */
+.ea-md-billing {
+  background-color: var(--ea-bg-blush);
+  padding: 5.2rem 0;
+}
+
+.ea-md-billing-card {
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-gold);
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  box-shadow: var(--ea-shadow-panel);
+}
+
+.ea-md-price-display {
+  font-family: var(--ea-font-serif);
+  font-size: clamp(2.4rem, 4vw, 3.25rem);
+  font-weight: 500;
+  color: var(--ea-text-primary);
+  line-height: 1.1;
+}
+
+/* Related Plans */
+.ea-md-related {
+  background-color: var(--ea-bg-blush);
+  padding: 5.2rem 0;
+}
+
+.ea-md-related-card {
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-border-subtle);
+  padding: 2.2rem 1.75rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--ea-shadow-card);
+  transition: transform var(--ea-transition), border-color var(--ea-transition);
+}
+
+.ea-md-related-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ea-gold);
+}
+
+@media (max-width: 767.98px) {
+  .ea-md-meta-row {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .ea-md-meta-val {
+    text-align: left;
+  }
+
+  .ea-md-billing-card,
+  .ea-md-ideal-box {
+    padding: 2.2rem 1.4rem;
+  }
+}

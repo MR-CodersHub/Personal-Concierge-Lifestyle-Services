@@ -1,0 +1,407 @@
+/* ==========================================================================
+   EliteAssist – Reusable Service Details Page Styles
+   Continues Home 1, About, and Services visual identity
+   ========================================================================== */
+
+/* Breadcrumb inside Hero */
+.ea-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.84);
+  margin-bottom: 0.85rem;
+}
+
+.ea-breadcrumb a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.ea-breadcrumb a:hover {
+  color: var(--ea-gold-light);
+}
+
+.ea-breadcrumb .ea-crumb-current {
+  color: var(--ea-gold-light);
+}
+
+.ea-hero-service-subtitle {
+  font-family: var(--ea-font-serif);
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.94);
+  margin-bottom: 0.55rem;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   Service Overview Section
+   ========================================================================== */
+.ea-sd-overview {
+  background-color: var(--ea-bg-blush);
+  padding: 5rem 0;
+  position: relative;
+}
+
+.ea-sd-overview-media {
+  position: relative;
+  padding: 0 1.25rem 1.25rem 0;
+}
+
+.ea-sd-overview-frame {
+  height: 430px;
+  overflow: hidden;
+  box-shadow: var(--ea-shadow-panel);
+  position: relative;
+  z-index: 2;
+}
+
+.ea-sd-overview-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s ease;
+}
+
+.ea-sd-overview-media:hover .ea-sd-overview-frame img {
+  transform: scale(1.04);
+}
+
+.ea-sd-offset-border {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 0;
+  bottom: 0;
+  border: 1px solid var(--ea-gold-soft);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ea-sd-ornament {
+  position: absolute;
+  bottom: -22px;
+  right: -14px;
+  width: 82px;
+  height: 82px;
+  color: var(--ea-gold);
+  z-index: 3;
+}
+
+/* ==========================================================================
+   What This Service Includes (Offerings Grid)
+   ========================================================================== */
+.ea-sd-offerings {
+  background-color: var(--ea-bg-white);
+  padding: 5.5rem 0;
+}
+
+.ea-offering-card {
+  background-color: var(--ea-bg-ivory);
+  border: 1px solid var(--ea-border-subtle);
+  padding: 2.1rem 1.8rem;
+  height: 100%;
+  box-shadow: var(--ea-shadow-card);
+  transition: transform var(--ea-transition), border-color var(--ea-transition);
+}
+
+.ea-offering-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ea-gold);
+}
+
+.ea-offering-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.ea-offering-num {
+  font-family: var(--ea-font-serif);
+  font-size: 1.25rem;
+  letter-spacing: 0.14em;
+  color: var(--ea-gold);
+}
+
+.ea-offering-icon {
+  font-size: 1.45rem;
+  color: var(--ea-gold);
+}
+
+/* ==========================================================================
+   Benefits Section
+   ========================================================================== */
+.ea-sd-benefits {
+  background-color: var(--ea-bg-blush);
+  padding: 5rem 0;
+}
+
+.ea-benefit-card {
+  background-color: var(--ea-bg-white);
+  border-top: 2px solid var(--ea-gold);
+  padding: 2.2rem 1.8rem;
+  height: 100%;
+  box-shadow: var(--ea-shadow-card);
+  transition: transform var(--ea-transition);
+}
+
+.ea-benefit-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   How This Service Works (Dynamic Process Timeline)
+   ========================================================================== */
+.ea-sd-process {
+  background-color: var(--ea-bg-white);
+  padding: 5.5rem 0;
+}
+
+.ea-sd-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  margin-top: 3rem;
+}
+
+.ea-sd-process-grid::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background-color: var(--ea-border-light);
+}
+
+.ea-sd-step {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.ea-sd-step-badge {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1.25rem;
+  border: 1px solid var(--ea-gold);
+  background-color: var(--ea-bg-white);
+  color: var(--ea-gold);
+  font-family: var(--ea-font-serif);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(45deg);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.ea-sd-step-badge span {
+  transform: rotate(-45deg);
+}
+
+.ea-sd-step:hover .ea-sd-step-badge {
+  background-color: var(--ea-gold);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Service Experience Section
+   ========================================================================== */
+.ea-sd-experience {
+  background-color: var(--ea-bg-blush);
+  padding: 5.5rem 0;
+}
+
+.ea-sd-exp-wrap {
+  display: flex;
+  align-items: center;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.ea-sd-exp-media {
+  flex: 0 0 58%;
+  height: 400px;
+  overflow: hidden;
+  box-shadow: var(--ea-shadow-card);
+}
+
+.ea-sd-exp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s ease;
+}
+
+.ea-sd-exp-wrap:hover .ea-sd-exp-media img {
+  transform: scale(1.03);
+}
+
+.ea-sd-exp-panel {
+  flex: 0 0 50%;
+  margin-left: -8%;
+  background-color: var(--ea-bg-white);
+  padding: 3rem 2.6rem;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--ea-shadow-panel);
+  text-align: center;
+}
+
+[dir='rtl'] .ea-sd-exp-panel {
+  margin-left: 0;
+  margin-right: -8%;
+}
+
+/* ==========================================================================
+   Frequently Asked Questions (Bootstrap Accordion)
+   ========================================================================== */
+.ea-sd-faq {
+  background-color: var(--ea-bg-white);
+  padding: 5.5rem 0;
+}
+
+.ea-accordion .accordion-item {
+  background-color: var(--ea-bg-ivory);
+  border: 1px solid var(--ea-border-light);
+  border-radius: 0;
+  margin-bottom: 0.85rem;
+}
+
+.ea-accordion .accordion-button {
+  background-color: var(--ea-bg-ivory);
+  color: var(--ea-text-primary);
+  font-family: var(--ea-font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  padding: 1.15rem 1.35rem;
+  box-shadow: none;
+}
+
+.ea-accordion .accordion-button:not(.collapsed) {
+  background-color: var(--ea-bg-blush);
+  color: var(--ea-gold);
+}
+
+.ea-accordion .accordion-button::after {
+  filter: sepia(45%) saturate(160%) hue-rotate(5deg);
+}
+
+.ea-accordion .accordion-body {
+  font-size: 0.9rem;
+  color: var(--ea-text-secondary);
+  padding: 0 1.35rem 1.25rem;
+  line-height: 1.75;
+}
+
+/* ==========================================================================
+   Related Services
+   ========================================================================== */
+.ea-sd-related {
+  background-color: var(--ea-bg-blush);
+  padding: 5.5rem 0;
+}
+
+.ea-related-card {
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-border-subtle);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--ea-shadow-card);
+  transition: transform var(--ea-transition), box-shadow var(--ea-transition);
+}
+
+.ea-related-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ea-shadow-panel);
+}
+
+.ea-related-img {
+  height: 215px;
+  overflow: hidden;
+}
+
+.ea-related-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s ease;
+}
+
+.ea-related-card:hover .ea-related-img img {
+  transform: scale(1.06);
+}
+
+.ea-related-body {
+  padding: 1.65rem 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   Not Found State
+   ========================================================================== */
+.ea-not-found-section {
+  background-color: var(--ea-bg-blush);
+  padding: 6.5rem 1rem;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Responsive Rules
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .ea-sd-process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ea-sd-process-grid::before {
+    display: none;
+  }
+
+  .ea-sd-exp-wrap {
+    flex-direction: column;
+  }
+
+  .ea-sd-exp-media {
+    width: 100%;
+    flex: none;
+    height: 300px;
+  }
+
+  .ea-sd-exp-panel {
+    width: 92%;
+    flex: none;
+    margin-left: 0;
+    margin-top: -45px;
+    padding: 2.2rem 1.65rem;
+  }
+
+  [dir='rtl'] .ea-sd-exp-panel {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ea-sd-overview-frame {
+    height: 300px;
+  }
+
+  .ea-sd-process-grid {
+    grid-template-columns: 1fr;
+  }
+}

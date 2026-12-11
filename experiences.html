@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <meta name="description" content="Explore inspiring architectural spaces, interactive 360-degree virtual property exploration, and curated lifestyle experiences by EliteAssist." />
+  <title>Experiences | EliteAssist – Personal Concierge &amp; Lifestyle Management</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5, Bootstrap Icons & Pannellum 360° Viewer -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" rel="stylesheet" />
+
+  <!-- Shared & Experiences Page Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <link rel="stylesheet" href="assets/css/services.css" />
+  <link rel="stylesheet" href="assets/css/experiences.css" />
+  <link rel="stylesheet" href="assets/css/virtual-tour.css" />
+  <link rel="stylesheet" href="assets/css/global-effects.css" />
+</head>
+<body data-page="experiences">
+  <!-- Reusable Navbar -->
+  <div id="navbar-container"></div>
+
+  <main>
+    <!-- SECTION 01 – EXPERIENCES HERO -->
+    <section class="ea-hero-section" aria-label="Experiences Hero">
+      <div class="ea-hero-wrapper">
+        <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+          <defs>
+            <clipPath id="ea-hero-clip" clipPathUnits="objectBoundingBox">
+              <path d="M 0 0 L 1 0 L 1 0.72 C 1 0.855 0.915 0.915 0.78 0.915 L 0.60 0.915 C 0.552 0.915 0.522 0.952 0.50 0.988 C 0.478 0.952 0.448 0.915 0.40 0.915 L 0.22 0.915 C 0.085 0.915 0 0.855 0 0.72 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <div class="ea-hero-media-frame">
+          <img
+            src="assets/images/experiences/experiences-hero.jpg"
+            alt="Modern luxury villa terrace and landscaped grounds in warm daylight"
+            class="ea-hero-img"
+          />
+          <div class="ea-hero-overlay"></div>
+        </div>
+
+        <svg class="ea-hero-border-svg" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M 0 0.72 C 0 0.855 0.085 0.915 0.22 0.915 L 0.40 0.915 C 0.448 0.915 0.478 0.952 0.50 0.988 C 0.522 0.952 0.552 0.915 0.60 0.915 L 0.78 0.915 C 0.915 0.915 1 0.855 1 0.72"
+            fill="none"
+            stroke="var(--ea-gold)"
+            stroke-width="2"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+
+        <div class="ea-hero-content">
+          <p class="ea-hero-eyebrow">CURATED EXPERIENCES BY ELITEASSIST</p>
+          <h1 class="ea-hero-title">Discover Spaces.<br />Experience Possibilities.</h1>
+          <p class="ea-hero-subtitle">
+            Explore exceptional places, beautifully considered experiences and extraordinary spaces. From inspiring interiors to memorable lifestyle moments, discover a world curated around the way you love to live.
+          </p>
+          <div class="ea-hero-actions">
+            <a href="#virtual-property-exploration" class="btn ea-btn-gold">Explore Virtual Spaces</a>
+            <a href="#curated-experiences" class="btn ea-btn-ivory">Discover Our Experiences</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 – INTRODUCTION -->
+    <section class="ea-exp-intro">
+      <div class="container">
+        <div class="row align-items-center justify-content-between gy-5">
+          <div class="col-12 col-lg-5 ea-reveal">
+            <p class="ea-eyebrow mb-2">INSPIRING LIVING</p>
+            <h2 class="ea-section-title mb-3">Beyond the Ordinary, Into the Exceptional.</h2>
+            <div class="ea-gold-divider mb-4"></div>
+            <p class="ea-lead mb-0">
+              Some experiences begin with a place. Others begin with a moment, a destination or a detail carefully arranged. EliteAssist brings together inspiring spaces and curated lifestyle possibilities to help you discover what feels right for you.
+            </p>
+          </div>
+
+          <div class="col-12 col-lg-6 ea-reveal">
+            <div class="ea-intro-media-wrap">
+              <div class="ea-intro-frame">
+                <img
+                  src="assets/images/experiences/properties/serene-retreat.jpg"
+                  alt="Mediterranean villa terrace overlooking manicured gardens"
+                />
+              </div>
+              <div class="ea-intro-offset" aria-hidden="true"></div>
+              <svg class="ea-intro-diamond" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M40 4L76 40L40 76L4 40L40 4Z" stroke="currentColor" stroke-width="1.2" fill="var(--ea-bg-blush)" fill-opacity="0.72" />
+                <path d="M40 16L64 40L40 64L16 40L40 16Z" stroke="currentColor" stroke-width="1" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 – SIGNATURE VIRTUAL PROPERTY EXPLORATION -->
+    <section class="ea-signature-vt" id="virtual-property-exploration">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-12 col-lg-7 ea-reveal">
+            <div class="ea-vt-banner-box">
+              <img
+                src="assets/images/experiences/properties/azure-residence.jpg"
+                alt="Panoramic view of The Azure Residence exterior and grounds"
+              />
+              <span class="ea-vt-banner-badge">
+                <i class="bi bi-arrow-repeat" style="color: var(--ea-gold);" aria-hidden="true"></i>
+                IMMERSIVE 360&deg; EXPLORATION
+              </span>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5 ea-reveal">
+            <div class="ps-lg-4">
+              <p class="ea-eyebrow mb-2">ELITEASSIST VIRTUAL PROPERTY EXPERIENCE</p>
+              <h2 class="ea-section-title mb-3">Step Inside. Explore Every Detail.</h2>
+              <div class="ea-gold-divider mb-4"></div>
+              <p class="ea-lead mb-4">
+                Discover beautiful homes and exceptional interiors through immersive 360&deg; virtual exploration. Look around, move between rooms and experience the atmosphere of each space from wherever you are.
+              </p>
+              <a href="#explore-properties" class="btn ea-btn-gold">Explore Properties</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 – PROPERTY GALLERY -->
+    <section class="ea-properties-section" id="explore-properties">
+      <div class="container">
+        <div class="text-center mx-auto mb-4 ea-reveal" style="max-width: 680px;">
+          <p class="ea-eyebrow mb-2">DEMONSTRATION COLLECTION</p>
+          <h2 class="ea-section-title mb-3">Find a Space That Inspires You.</h2>
+          <p class="ea-lead mb-0">
+            Explore a collection of thoughtfully selected interiors and residential spaces. Choose a property to discover its individual rooms through an immersive virtual experience or preview gallery.
+          </p>
+        </div>
+
+        <div class="ea-filter-bar ea-reveal" id="eaPropertyFilterBar" role="group" aria-label="Property categories">
+          <!-- Populated by assets/js/experiences.js -->
+        </div>
+
+        <div class="ea-property-grid ea-reveal" id="eaPropertyGrid">
+          <!-- Populated by assets/js/experiences.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 – CURATED LIFESTYLE EXPERIENCES -->
+    <section class="ea-curated-section" id="curated-experiences">
+      <div class="container">
+        <div class="text-center mx-auto mb-5 ea-reveal" style="max-width: 660px;">
+          <p class="ea-eyebrow mb-2">BEYOND SPACES</p>
+          <h2 class="ea-section-title mb-3">Moments Worth Making Extraordinary.</h2>
+          <p class="ea-lead mb-0">
+            Explore possibilities beyond beautiful spaces. Discover experiences that bring together thoughtful arrangements, memorable settings and the details that make every occasion special.
+          </p>
+        </div>
+
+        <div class="ea-curated-grid ea-reveal" id="eaCuratedGrid">
+          <!-- Populated by assets/js/experiences.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06 – HOW THE VIRTUAL EXPERIENCE WORKS -->
+    <section class="ea-how-section">
+      <div class="container">
+        <div class="text-center ea-reveal">
+          <p class="ea-eyebrow mb-2">INTERACTIVE WALKTHROUGH</p>
+          <h2 class="ea-section-title">How the Virtual Experience Works</h2>
+        </div>
+
+        <div class="ea-how-timeline ea-reveal">
+          <div class="ea-how-step">
+            <div class="ea-how-dot">01</div>
+            <h3 class="ea-why-title">Choose Your Space</h3>
+            <p class="ea-card-desc">Browse the available property collection.</p>
+          </div>
+          <div class="ea-how-step">
+            <div class="ea-how-dot">02</div>
+            <h3 class="ea-why-title">Enter the Experience</h3>
+            <p class="ea-card-desc">Select a property with a configured virtual tour.</p>
+          </div>
+          <div class="ea-how-step">
+            <div class="ea-how-dot">03</div>
+            <h3 class="ea-why-title">Explore Every Angle</h3>
+            <p class="ea-card-desc">Rotate, zoom and look around the selected room.</p>
+          </div>
+          <div class="ea-how-step">
+            <div class="ea-how-dot">04</div>
+            <h3 class="ea-why-title">Move Between Rooms</h3>
+            <p class="ea-card-desc">Use hotspots and room navigation to discover connected spaces.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07 – EXPERIENCE HIGHLIGHT SHOWCASE -->
+    <section class="ea-highlight-section">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-12 col-lg-5 ea-reveal">
+            <p class="ea-eyebrow mb-2">ARCHITECTURAL STORYTELLING</p>
+            <h2 class="ea-section-title mb-3">A Different Perspective Changes Everything.</h2>
+            <div class="ea-gold-divider mb-4"></div>
+            <p class="ea-lead mb-0">
+              Every space has its own atmosphere, character and details. Take a closer look at inspiring interiors, thoughtfully arranged spaces and exceptional destinations.
+            </p>
+          </div>
+
+          <div class="col-12 col-lg-7 ea-reveal">
+            <div class="ea-highlight-mosaic">
+              <div class="ea-highlight-main">
+                <img src="assets/images/experiences/properties/grandview-apartment.jpg" alt="Sunlit architectural residence suite" />
+              </div>
+              <div class="ea-highlight-sub-1">
+                <img src="assets/images/experiences/interiors/dining-space.jpg" alt="Private dining space" />
+              </div>
+              <div class="ea-highlight-sub-2">
+                <img src="assets/images/experiences/properties/solstice-residence.jpg" alt="Coastal travertine lounge" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08 – FINAL CTA -->
+    <section class="ea-services-cta">
+      <img
+        src="assets/images/cta/final-cta.jpg"
+        alt="Concierge conversing with clients in an airy residence salon"
+        class="ea-services-cta-bg"
+      />
+      <div class="ea-services-cta-overlay"></div>
+      <div class="ea-services-cta-content ea-reveal">
+        <h2 class="ea-section-title mb-3">Your Next Experience Starts Here.</h2>
+        <p class="ea-lead mb-4">
+          Whether you are discovering an inspiring space or planning a memorable occasion, EliteAssist can help coordinate the details around your preferences.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="request-assistance.html" class="btn ea-btn-gold">Request Assistance</a>
+          <a href="membership.html" class="btn ea-btn-ivory">Explore Membership</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen 360° Virtual Tour Overlay (Pannellum) -->
+  <div class="ea-vt-overlay" id="eaVirtualTourOverlay" aria-hidden="true" role="dialog" aria-label="Interactive 360° Virtual Property Viewer">
+    <div class="ea-vt-topbar">
+      <div class="ea-vt-meta">
+        <span class="ea-vt-prop-name" id="vtPropertyName">Property</span>
+        <span class="ea-vt-room-label-wrap">Viewing: <strong id="vtRoomName">Room</strong></span>
+      </div>
+
+      <div class="ea-vt-controls">
+        <button type="button" class="ea-vt-ctrl-btn" id="vtZoomInBtn" title="Zoom In" aria-label="Zoom In">
+          <i class="bi bi-zoom-in"></i>
+        </button>
+        <button type="button" class="ea-vt-ctrl-btn" id="vtZoomOutBtn" title="Zoom Out" aria-label="Zoom Out">
+          <i class="bi bi-zoom-out"></i>
+        </button>
+        <button type="button" class="ea-vt-ctrl-btn" id="vtResetBtn" title="Reset View" aria-label="Reset View">
+          <i class="bi bi-arrow-counterclockwise"></i>
+        </button>
+        <button type="button" class="ea-vt-ctrl-btn" id="vtFullscreenBtn" title="Fullscreen" aria-label="Toggle Fullscreen">
+          <i class="bi bi-arrows-fullscreen"></i>
+        </button>
+        <button type="button" class="ea-vt-ctrl-btn" id="vtCloseBtn" title="Close Viewer" aria-label="Close Virtual Tour">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="ea-vt-stage">
+      <div class="ea-vt-mount" id="eaPannellumMount"></div>
+
+      <button type="button" class="ea-vt-mobile-room-toggle" id="vtMobileRoomToggle">
+        <i class="bi bi-door-open" aria-hidden="true"></i> Rooms
+      </button>
+
+      <aside class="ea-vt-room-drawer" id="vtRoomDrawer" aria-label="Room navigation">
+        <p class="ea-vt-drawer-title">Select Room</p>
+        <div class="ea-vt-room-list" id="vtRoomList"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Property Preview Gallery Modal (For properties pending 360° panoramas) -->
+  <div class="modal fade ea-preview-modal" id="eaPropertyPreviewModal" tabindex="-1" aria-labelledby="eaPreviewTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <p class="ea-eyebrow mb-0" id="eaPreviewSubtitle"></p>
+            <h5 class="ea-panel-title mb-0" id="eaPreviewTitle"></h5>
+          </div>
+          <button type="button" class="ea-icon-btn" data-bs-dismiss="modal" aria-label="Close preview">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <img src="" alt="" class="ea-preview-main-img" id="eaPreviewMainImg" />
+          <div class="ea-preview-thumbs" id="eaPreviewThumbs"></div>
+          <p class="ea-lead mt-3 mb-2" id="eaPreviewDesc"></p>
+          <ul class="small ea-muted-text mb-0 ps-3" id="eaPreviewHighlights"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable Footer -->
+  <div id="footer-container"></div>
+
+  <!-- Bootstrap 5, Pannellum & Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="components/navbar.js"></script>
+  <script src="components/footer.js"></script>
+  <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/data/panoramas-data.js"></script>
+  <script src="assets/js/data/experiences-data.js"></script>
+  <script src="assets/js/components/virtual-tour.js"></script>
+  <script src="assets/js/experiences.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/global-effects.js"></script>
+</body>
+</html>

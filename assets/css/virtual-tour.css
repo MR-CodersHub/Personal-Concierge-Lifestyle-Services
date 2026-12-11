@@ -1,0 +1,249 @@
+/* ==========================================================================
+   EliteAssist – Full-Screen 360° Virtual Tour Viewer & Preview Modal
+   ========================================================================== */
+
+.ea-vt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2050;
+  background-color: #161412;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.ea-vt-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Top Bar */
+.ea-vt-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.5rem;
+  background-color: rgba(22, 20, 18, 0.94);
+  border-bottom: 1px solid rgba(200, 164, 104, 0.25);
+  color: #f5f1ed;
+  z-index: 5;
+}
+
+.ea-vt-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.ea-vt-prop-name {
+  font-family: var(--ea-font-serif);
+  font-size: 1.3rem;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.ea-vt-room-label-wrap {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ea-gold-light);
+}
+
+.ea-vt-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ea-vt-ctrl-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 164, 104, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f5f1ed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.ea-vt-ctrl-btn:hover {
+  background-color: var(--ea-gold);
+  border-color: var(--ea-gold);
+  color: #ffffff;
+}
+
+/* Viewer Body */
+.ea-vt-stage {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  overflow: hidden;
+}
+
+.ea-vt-mount {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+}
+
+/* Side Room Selector (Desktop) */
+.ea-vt-room-drawer {
+  width: 260px;
+  background-color: rgba(24, 22, 20, 0.96);
+  border-left: 1px solid rgba(200, 164, 104, 0.22);
+  padding: 1.25rem 1rem;
+  overflow-y: auto;
+  z-index: 4;
+}
+
+[dir='rtl'] .ea-vt-room-drawer {
+  border-left: none;
+  border-right: 1px solid rgba(200, 164, 104, 0.22);
+}
+
+.ea-vt-drawer-title {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ea-gold-light);
+  margin-bottom: 0.85rem;
+}
+
+.ea-vt-room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ea-vt-room-btn {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(200, 164, 104, 0.18);
+  padding: 0.65rem 0.85rem;
+  color: #f5f1ed;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.ea-vt-room-btn.is-active,
+.ea-vt-room-btn:hover {
+  border-color: var(--ea-gold);
+  background: rgba(184, 149, 90, 0.18);
+}
+
+.ea-vt-room-num {
+  font-family: var(--ea-font-serif);
+  font-size: 0.95rem;
+  color: var(--ea-gold-light);
+}
+
+.ea-vt-room-label {
+  font-size: 0.82rem;
+}
+
+.ea-vt-mobile-room-toggle {
+  display: none;
+}
+
+/* Preview Gallery Modal (For properties without equirectangular panoramas yet) */
+.ea-preview-modal .modal-content {
+  background-color: var(--ea-bg-ivory);
+  color: var(--ea-text-primary);
+  border: 1px solid var(--ea-gold-soft);
+  border-radius: 0;
+}
+
+.ea-preview-modal .modal-header {
+  border-bottom: 1px solid var(--ea-border-subtle);
+  padding: 1.25rem 1.5rem;
+}
+
+.ea-preview-main-img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+}
+
+.ea-preview-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.ea-preview-thumb-btn {
+  border: 2px solid transparent;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  height: 76px;
+}
+
+.ea-preview-thumb-btn.is-active {
+  border-color: var(--ea-gold);
+}
+
+.ea-preview-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mobile Collapsible Bottom Room Navigation */
+@media (max-width: 991.98px) {
+  .ea-vt-room-drawer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 50vh;
+    border-left: none;
+    border-top: 1px solid rgba(200, 164, 104, 0.28);
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .ea-vt-room-drawer.is-open {
+    transform: translateY(0);
+  }
+
+  .ea-vt-mobile-room-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    background-color: rgba(22, 20, 18, 0.92);
+    border: 1px solid var(--ea-gold);
+    color: #ffffff;
+    padding: 0.5rem 1.15rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .ea-preview-main-img {
+    height: 250px;
+  }
+
+  .ea-preview-thumbs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

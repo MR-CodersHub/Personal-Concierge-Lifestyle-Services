@@ -1,0 +1,535 @@
+/* ==========================================================================
+   EliteAssist – Global Luxury Gold Effects & Theme Illumination
+   Applies champagne-gold gradients, luminous borders, ambient depth,
+   light sweeps, and dust/sparkle layers across Light & Dark themes.
+   ========================================================================== */
+
+:root {
+  --gold-primary: #C9A45C;
+  --gold-light: #E8D19A;
+  --gold-bright: #F4DFA8;
+  --gold-deep: #9C783D;
+  --gold-muted: #B99A63;
+
+  --ea-gold-glow-soft: rgba(201, 164, 92, 0.16);
+  --ea-gold-glow-strong: rgba(232, 209, 154, 0.34);
+  --ea-ambient-wash: radial-gradient(circle at 50% 45%, rgba(232, 209, 154, 0.16) 0%, transparent 65%);
+}
+
+[data-theme='dark'] {
+  --ea-gold: #C9A45C;
+  --ea-gold-hover: #E8D19A;
+  --ea-gold-light: #F4DFA8;
+  --ea-gold-glow-soft: rgba(201, 164, 92, 0.24);
+  --ea-gold-glow-strong: rgba(244, 223, 168, 0.38);
+  --ea-ambient-wash: radial-gradient(circle at 50% 45%, rgba(201, 164, 92, 0.13) 0%, transparent 68%);
+}
+
+/* ==========================================================================
+   Dark Mode Depth & Light Mode Warm Champagne Atmosphere
+   ========================================================================== */
+[data-theme='dark'] body {
+  background-color: #151412;
+  background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201, 164, 92, 0.06), transparent 70%);
+}
+
+[data-theme='dark'] .section-blush,
+[data-theme='dark'] .ea-about-section,
+[data-theme='dark'] .ea-commitment-section,
+[data-theme='dark'] .ea-feature-section,
+[data-theme='dark'] .ea-testimonials-section,
+[data-theme='dark'] .ea-story-section,
+[data-theme='dark'] .ea-experience-section,
+[data-theme='dark'] .ea-world-section,
+[data-theme='dark'] .ea-services-intro,
+[data-theme='dark'] .ea-why-section,
+[data-theme='dark'] .ea-mem-intro,
+[data-theme='dark'] .ea-comparison-section,
+[data-theme='dark'] .ea-mem-benefits-section,
+[data-theme='dark'] .ea-exp-intro,
+[data-theme='dark'] .ea-properties-section,
+[data-theme='dark'] .ea-highlight-section,
+[data-theme='dark'] .ea-contact-intro,
+[data-theme='dark'] .ea-enquiry-section,
+[data-theme='dark'] .ea-timings-section,
+[data-theme='dark'] .ea-sd-overview,
+[data-theme='dark'] .ea-sd-benefits,
+[data-theme='dark'] .ea-sd-experience,
+[data-theme='dark'] .ea-sd-related,
+[data-theme='dark'] .ea-md-overview,
+[data-theme='dark'] .ea-md-allowance,
+[data-theme='dark'] .ea-md-billing,
+[data-theme='dark'] .ea-md-related {
+  background-image: radial-gradient(ellipse 65% 45% at 50% 15%, rgba(201, 164, 92, 0.055), transparent 72%);
+}
+
+[data-theme='light'] .ea-commitment-section,
+[data-theme='light'] .ea-philosophy-section,
+[data-theme='light'] .ea-pricing-section,
+[data-theme='light'] .ea-properties-section {
+  background-image: radial-gradient(ellipse 60% 40% at 50% 10%, rgba(232, 209, 154, 0.14), transparent 70%);
+}
+
+/* ==========================================================================
+   Gold Gradient Buttons & Refined Hover Sweep
+   ========================================================================== */
+.ea-btn-gold {
+  background-image: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold-primary) 50%, var(--gold-light) 100%);
+  background-size: 200% auto;
+  border-color: var(--gold-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px rgba(156, 120, 61, 0.24);
+  transition: background-position 0.45s ease, transform var(--ea-transition), box-shadow var(--ea-transition);
+}
+
+.ea-btn-gold:hover,
+.ea-btn-gold:focus {
+  background-position: right center;
+  border-color: var(--gold-light);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px var(--ea-gold-glow-strong);
+}
+
+.ea-btn-ivory:hover,
+.ea-btn-ivory:focus {
+  box-shadow: 0 6px 18px var(--ea-gold-glow-soft);
+}
+
+/* Selective Gold Gradient Text */
+.ea-gold-gradient-text {
+  background: linear-gradient(125deg, var(--gold-deep) 0%, var(--gold-primary) 45%, var(--gold-bright) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme='dark'] .ea-gold-gradient-text {
+  background: linear-gradient(125deg, var(--gold-primary) 0%, var(--gold-light) 50%, var(--gold-bright) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ==========================================================================
+   Hero Ambient Gold Glow & Luminous Curved Border
+   ========================================================================== */
+.ea-hero-border-svg path {
+  filter: drop-shadow(0 0 6px rgba(232, 209, 154, 0.45));
+}
+
+.ea-hero-content::before {
+  content: '';
+  position: absolute;
+  width: min(560px, 84vw);
+  height: 220px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  background: radial-gradient(ellipse at center, rgba(232, 209, 154, 0.2) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ==========================================================================
+   Featured Images, Diamond Frames & Light Sweeps
+   ========================================================================== */
+.ea-diamond-frame {
+  box-shadow: 0 0 36px var(--ea-gold-glow-soft), var(--ea-shadow-panel);
+}
+
+.ea-diamond-ornament,
+.ea-story-ornament,
+.ea-intro-diamond,
+.ea-mem-diamond,
+.ea-sd-ornament {
+  filter: drop-shadow(0 0 8px var(--ea-gold-glow-soft));
+}
+
+/* Subtle Gold Light Sweep on Featured Media Containers */
+.ea-vt-banner-box::after,
+.ea-map-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(244, 223, 168, 0.14) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: eaGoldSweep 9s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ea-map-frame {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 28px var(--ea-gold-glow-soft), var(--ea-shadow-panel);
+}
+
+@keyframes eaGoldSweep {
+  0%, 65% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* ==========================================================================
+   Selective Card Hover Illumination & Membership Highlights
+   ========================================================================== */
+.ea-commitment-card,
+.ea-philosophy-card,
+.ea-why-item,
+.ea-offering-card,
+.ea-benefit-card,
+.ea-property-card,
+.ea-mem-benefit-card,
+.ea-md-related-card,
+.ea-related-card {
+  position: relative;
+}
+
+.ea-commitment-card:hover,
+.ea-philosophy-card:hover,
+.ea-why-item:hover,
+.ea-offering-card:hover,
+.ea-property-card:hover,
+.ea-mem-benefit-card:hover,
+.ea-service-editorial-card:hover .ea-service-body {
+  border-color: var(--gold-primary);
+  box-shadow: 0 14px 36px var(--ea-gold-glow-soft), var(--ea-shadow-panel);
+}
+
+/* Premium Recommended Membership Card Luminous Treatment */
+.ea-plan-card.is-recommended {
+  border: 1px solid var(--gold-primary);
+  box-shadow: 0 0 32px var(--ea-gold-glow-soft), var(--ea-shadow-panel);
+  overflow: visible;
+}
+
+.ea-plan-card.is-recommended::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 35%, rgba(244, 223, 168, 0.12) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: eaGoldSweep 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ea-plan-card.is-recommended .ea-plan-badge {
+  background-image: linear-gradient(135deg, var(--gold-deep), var(--gold-primary), var(--gold-light));
+  box-shadow: 0 0 16px var(--ea-gold-glow-strong);
+}
+
+.ea-plan-card.is-recommended .ea-plan-price,
+.ea-plan-card.is-signature .ea-plan-price {
+  background: linear-gradient(125deg, var(--gold-primary), var(--gold-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme='light'] .ea-plan-card.is-recommended .ea-plan-price {
+  background: linear-gradient(125deg, var(--gold-deep), var(--gold-primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.ea-comparison-table thead th.is-recommended-col {
+  background-color: rgba(201, 164, 92, 0.12);
+}
+
+/* ==========================================================================
+   Virtual Tour & Contact Illumination
+   ========================================================================== */
+.pnlm-hotspot-base.pnlm-sprite {
+  filter: drop-shadow(0 0 8px rgba(244, 223, 168, 0.75));
+}
+
+.ea-vt-ctrl-btn:hover {
+  box-shadow: 0 0 14px var(--ea-gold-glow-strong);
+}
+
+.ea-enquiry-card {
+  box-shadow: 0 0 30px var(--ea-gold-glow-soft), var(--ea-shadow-panel);
+}
+
+/* ==========================================================================
+   Footer Champagne Top Line & Logo Glow
+   ========================================================================== */
+.ea-footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.ea-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), var(--gold-light), var(--gold-primary), transparent);
+  z-index: 2;
+}
+
+.ea-footer-col-center {
+  position: relative;
+}
+
+.ea-footer-brand {
+  position: relative;
+}
+
+.ea-footer-brand::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 85px;
+  background: radial-gradient(ellipse at center, rgba(232, 209, 154, 0.22) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.ea-footer-links a:hover,
+.ea-footer-contact a:hover {
+  text-shadow: 0 0 10px rgba(232, 209, 154, 0.35);
+}
+
+/* ==========================================================================
+   Lightweight Floating Gold Dust & Sparkles Layer
+   ========================================================================== */
+.ea-gold-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ea-dust-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-bright) 0%, var(--gold-primary) 65%, transparent 100%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: eaDustFloat var(--ea-dur, 12s) ease-in-out var(--ea-delay, 0s) infinite;
+}
+
+[data-theme='light'] .ea-dust-particle {
+  background: radial-gradient(circle, var(--gold-primary) 0%, var(--gold-deep) 70%, transparent 100%);
+}
+
+.ea-sparkle-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--gold-bright);
+  box-shadow: 0 0 8px 1px var(--gold-light);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: eaSparklePulse var(--ea-dur, 6s) ease-in-out var(--ea-delay, 0s) infinite;
+}
+
+[data-theme='light'] .ea-sparkle-dot {
+  background-color: var(--gold-primary);
+  box-shadow: 0 0 6px 1px rgba(201, 164, 92, 0.5);
+}
+
+@keyframes eaDustFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.8);
+  }
+  25% {
+    opacity: var(--ea-max-op, 0.42);
+  }
+  75% {
+    opacity: var(--ea-max-op, 0.36);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ea-drift-x, 12px), -28px, 0) scale(1.1);
+  }
+}
+
+@keyframes eaSparklePulse {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: var(--ea-max-op, 0.55);
+    transform: scale(1.25);
+  }
+}
+
+/* ==========================================================================
+   Empty-Space Section Decorations (Top/Bottom Bands, Side Gutters, Bokeh, Arcs)
+   ========================================================================== */
+.ea-deco-host {
+  position: relative;
+  overflow-x: clip;
+}
+
+.ea-deco-host > .container,
+.ea-deco-host > .container-fluid {
+  position: relative;
+  z-index: 2;
+}
+
+.ea-section-deco-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Soft Radial Gold Bokeh Glows in Empty Corners */
+.ea-gold-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(201, 164, 92, 0.14) 0%, rgba(232, 209, 154, 0.05) 45%, transparent 72%);
+  will-change: transform, opacity;
+  animation: eaBokehBreathe 11s ease-in-out infinite;
+}
+
+[data-theme='dark'] .ea-gold-bokeh {
+  background: radial-gradient(circle, rgba(232, 209, 154, 0.18) 0%, rgba(201, 164, 92, 0.07) 48%, transparent 74%);
+}
+
+@keyframes eaBokehBreathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+}
+
+/* Delicate Gold Curve / Wave & Corner Ornamental SVGs */
+.ea-deco-arc {
+  position: absolute;
+  width: clamp(220px, 28vw, 420px);
+  height: auto;
+  color: var(--gold-primary);
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+[data-theme='dark'] .ea-deco-arc {
+  color: var(--gold-light);
+  opacity: 0.28;
+}
+
+.ea-deco-arc-top-left {
+  top: 10px;
+  left: -30px;
+}
+
+.ea-deco-arc-top-right {
+  top: 10px;
+  right: -30px;
+  transform: scaleX(-1);
+}
+
+.ea-deco-arc-bottom-left {
+  bottom: 10px;
+  left: -30px;
+  transform: scaleY(-1);
+}
+
+.ea-deco-arc-bottom-right {
+  bottom: 10px;
+  right: -30px;
+  transform: scale(-1, -1);
+}
+
+/* Top & Bottom Transition Hairline Diamond Divider */
+.ea-deco-edge-ornament {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(360px, 68vw);
+  height: 18px;
+  color: var(--gold-primary);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.ea-deco-edge-ornament.is-top {
+  top: 14px;
+}
+
+.ea-deco-edge-ornament.is-bottom {
+  bottom: 14px;
+}
+
+[data-theme='dark'] .ea-deco-edge-ornament {
+  color: var(--gold-light);
+  opacity: 0.4;
+}
+
+/* Animated Tiny Diamond Particles in Empty Spaces */
+.ea-diamond-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--gold-primary);
+  background-color: rgba(232, 209, 154, 0.25);
+  transform: rotate(45deg);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: eaDiamondFloat var(--ea-dur, 10s) ease-in-out var(--ea-delay, 0s) infinite;
+}
+
+[data-theme='dark'] .ea-diamond-particle {
+  border-color: var(--gold-light);
+  background-color: rgba(244, 223, 168, 0.28);
+  box-shadow: 0 0 6px rgba(232, 209, 154, 0.35);
+}
+
+@keyframes eaDiamondFloat {
+  0%, 100% {
+    opacity: 0;
+    transform: rotate(45deg) translate3d(0, 8px, 0) scale(0.8);
+  }
+  50% {
+    opacity: var(--ea-max-op, 0.55);
+    transform: rotate(45deg) translate3d(0, -10px, 0) scale(1.1);
+  }
+}
+
+body.ea-animations-paused .ea-dust-particle,
+body.ea-animations-paused .ea-sparkle-dot,
+body.ea-animations-paused .ea-diamond-particle,
+body.ea-animations-paused .ea-gold-bokeh,
+body.ea-animations-paused .ea-vt-banner-box::after,
+body.ea-animations-paused .ea-map-frame::after,
+body.ea-animations-paused .ea-plan-card.is-recommended::after {
+  animation-play-state: paused !important;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ea-gold-particles,
+  .ea-diamond-particle,
+  .ea-vt-banner-box::after,
+  .ea-map-frame::after,
+  .ea-plan-card.is-recommended::after {
+    display: none !important;
+  }
+
+  .ea-gold-bokeh {
+    animation: none !important;
+  }
+
+  .ea-btn-gold {
+    transition: none !important;
+  }
+}

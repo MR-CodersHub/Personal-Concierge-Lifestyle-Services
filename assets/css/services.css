@@ -1,0 +1,463 @@
+/* ==========================================================================
+   EliteAssist – Lifestyle Services Listing Page Styles
+   Continues established Home 1 & About editorial design language
+   ========================================================================== */
+
+/* Introduction Section */
+.ea-services-intro {
+  background-color: var(--ea-bg-blush);
+  padding: 4.5rem 0 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ea-intro-media-wrap {
+  position: relative;
+  padding: 0 1.25rem 1.25rem 0;
+}
+
+.ea-intro-frame {
+  height: 390px;
+  overflow: hidden;
+  box-shadow: var(--ea-shadow-panel);
+  position: relative;
+  z-index: 2;
+}
+
+.ea-intro-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ea-intro-media-wrap:hover .ea-intro-frame img {
+  transform: scale(1.04);
+}
+
+.ea-intro-offset {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 0;
+  bottom: 0;
+  border: 1px solid var(--ea-gold-soft);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ea-intro-diamond {
+  width: 72px;
+  height: 72px;
+  position: absolute;
+  bottom: -18px;
+  right: -12px;
+  color: var(--ea-gold);
+  z-index: 3;
+}
+
+.ea-gold-divider {
+  width: 54px;
+  height: 1px;
+  background-color: var(--ea-gold);
+}
+
+/* ==========================================================================
+   Six Service Categories – Editorial Alternating Showcase
+   ========================================================================== */
+.ea-categories-section {
+  background-color: var(--ea-bg-white);
+  padding: 5.5rem 0;
+  position: relative;
+}
+
+.ea-services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3.75rem;
+}
+
+.ea-service-editorial-card {
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  transition: transform var(--ea-transition);
+}
+
+.ea-service-editorial-card:focus-visible {
+  outline: 2px solid var(--ea-gold);
+  outline-offset: 6px;
+}
+
+.ea-service-editorial-card.is-reversed {
+  flex-direction: row-reverse;
+}
+
+.ea-service-media {
+  flex: 0 0 56%;
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--ea-shadow-card);
+  z-index: 1;
+}
+
+.ea-service-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ea-service-editorial-card:hover .ea-service-media img {
+  transform: scale(1.05);
+}
+
+.ea-service-number-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-gold);
+  color: var(--ea-gold);
+  font-family: var(--ea-font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  padding: 0.35rem 0.75rem;
+}
+
+.ea-service-editorial-card.is-reversed .ea-service-number-badge {
+  left: auto;
+  right: 18px;
+}
+
+.ea-service-body {
+  flex: 0 0 51%;
+  margin-left: -7%;
+  background-color: var(--ea-bg-ivory);
+  padding: 2.6rem 2.5rem;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--ea-shadow-panel);
+  transition: transform var(--ea-transition), box-shadow var(--ea-transition);
+}
+
+.ea-service-editorial-card.is-reversed .ea-service-body {
+  margin-left: 0;
+  margin-right: -7%;
+}
+
+.ea-service-editorial-card:hover .ea-service-body {
+  transform: translateY(-4px);
+}
+
+.ea-service-title {
+  font-family: var(--ea-font-serif);
+  font-size: clamp(1.6rem, 2.3vw, 2.05rem);
+  font-weight: 400;
+  margin-bottom: 0.65rem;
+  color: var(--ea-text-primary);
+}
+
+.ea-offerings-mini {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1rem;
+}
+
+.ea-offerings-mini li {
+  font-size: 0.8rem;
+  color: var(--ea-text-secondary);
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.ea-mini-diamond {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--ea-gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.ea-explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ea-gold);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.ea-explore-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--ea-gold);
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.ea-service-editorial-card:hover .ea-explore-link::after {
+  transform: scaleX(1);
+}
+
+[dir='rtl'] .ea-explore-link .bi-arrow-right {
+  display: inline-block;
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   Why Choose EliteAssist (4 Principles Horizontal Editorial Layout)
+   ========================================================================== */
+.ea-why-section {
+  background-color: var(--ea-bg-blush);
+  padding: 5.5rem 0;
+  position: relative;
+}
+
+.ea-why-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.ea-why-line {
+  position: absolute;
+  top: 24px;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background-color: var(--ea-gold-soft);
+  z-index: 1;
+}
+
+.ea-why-item {
+  position: relative;
+  z-index: 2;
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-border-subtle);
+  padding: 2.2rem 1.5rem 1.9rem;
+  text-align: center;
+  box-shadow: var(--ea-shadow-card);
+  transition: transform var(--ea-transition), border-color var(--ea-transition);
+}
+
+.ea-why-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--ea-gold);
+}
+
+.ea-why-num {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 1.25rem;
+  border: 1px solid var(--ea-gold);
+  background-color: var(--ea-bg-ivory);
+  color: var(--ea-gold);
+  font-family: var(--ea-font-serif);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(45deg);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.ea-why-num span {
+  transform: rotate(-45deg);
+}
+
+.ea-why-item:hover .ea-why-num {
+  background-color: var(--ea-gold);
+  color: #ffffff;
+}
+
+.ea-why-title {
+  font-family: var(--ea-font-serif);
+  font-size: 1.35rem;
+  margin-bottom: 0.55rem;
+}
+
+/* ==========================================================================
+   How Our Services Work (4-Step Timeline)
+   ========================================================================== */
+.ea-how-section {
+  background-color: var(--ea-bg-white);
+  padding: 5.5rem 0;
+}
+
+.ea-how-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  margin-top: 3rem;
+}
+
+.ea-how-timeline::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background-color: var(--ea-border-light);
+}
+
+.ea-how-step {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding: 0 0.5rem;
+}
+
+.ea-how-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--ea-gold);
+  background-color: var(--ea-bg-white);
+  color: var(--ea-gold);
+  font-family: var(--ea-font-serif);
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.ea-how-step:hover .ea-how-dot {
+  background-color: var(--ea-gold);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Services CTA Banner
+   ========================================================================== */
+.ea-services-cta {
+  position: relative;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #25211d;
+}
+
+.ea-services-cta-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.8);
+}
+
+.ea-services-cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 15, 12, 0.38) 0%,
+    rgba(18, 15, 12, 0.55) 100%
+  );
+}
+
+.ea-services-cta-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 4rem 1.5rem;
+  max-width: 680px;
+}
+
+.ea-services-cta-content .ea-section-title {
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.ea-services-cta-content .ea-lead {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ==========================================================================
+   Responsive Rules
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .ea-service-editorial-card,
+  .ea-service-editorial-card.is-reversed {
+    flex-direction: column;
+  }
+
+  .ea-service-media {
+    width: 100%;
+    flex: none;
+    height: 300px;
+  }
+
+  .ea-service-body,
+  .ea-service-editorial-card.is-reversed .ea-service-body {
+    width: 92%;
+    flex: none;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: -42px;
+    padding: 2rem 1.65rem;
+  }
+
+  .ea-why-grid,
+  .ea-how-timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ea-why-line,
+  .ea-how-timeline::before {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ea-intro-frame {
+    height: 290px;
+  }
+
+  .ea-offerings-mini {
+    grid-template-columns: 1fr;
+  }
+
+  .ea-why-grid,
+  .ea-how-timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ea-service-editorial-card,
+  .ea-service-body,
+  .ea-service-media img,
+  .ea-why-item {
+    transition: none !important;
+  }
+}

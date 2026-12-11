@@ -1,0 +1,673 @@
+/* ==========================================================================
+   EliteAssist – About Page Stylesheet
+   Continues Home 1 visual identity (ivory, blush, champagne-gold, charcoal)
+   ========================================================================== */
+
+/* Hero Staggered Entrance */
+.ea-hero-stagger {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: eaFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ea-hero-stagger-1 { animation-delay: 0.1s; }
+.ea-hero-stagger-2 { animation-delay: 0.24s; }
+.ea-hero-stagger-3 { animation-delay: 0.38s; }
+.ea-hero-stagger-4 { animation-delay: 0.52s; }
+
+@keyframes eaFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth Image Reveal (subtle upward curtain + opacity, never completely hidden) */
+.ea-clip-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ea-clip-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle Floating Diamond Ornament */
+@keyframes eaFloatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.ea-float-ornament {
+  animation: eaFloatGentle 5.5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   SECTION 02 – Our Story (Asymmetric Editorial Composition)
+   ========================================================================== */
+.ea-story-section {
+  background-color: var(--ea-bg-blush);
+  padding: 4.5rem 0 5.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ea-watermark-story {
+  top: 1rem;
+  right: 6%;
+}
+
+[dir='rtl'] .ea-watermark-story {
+  right: auto;
+  left: 6%;
+}
+
+.ea-story-media-wrap {
+  position: relative;
+  padding: 0 1.25rem 1.25rem 0;
+}
+
+.ea-story-frame {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  box-shadow: var(--ea-shadow-panel);
+  z-index: 2;
+}
+
+.ea-story-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ea-story-media-wrap:hover .ea-story-frame img {
+  transform: scale(1.04);
+}
+
+/* Fine offset gold border behind story image */
+.ea-story-offset-border {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 0;
+  bottom: 0;
+  border: 1px solid var(--ea-gold-soft);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ea-story-ornament {
+  position: absolute;
+  bottom: -24px;
+  right: -14px;
+  width: 96px;
+  height: 96px;
+  color: var(--ea-gold);
+  z-index: 3;
+}
+
+.ea-story-card {
+  background-color: var(--ea-bg-white);
+  padding: 3rem 2.8rem;
+  margin-left: -48px;
+  position: relative;
+  z-index: 3;
+  box-shadow: var(--ea-shadow-panel);
+}
+
+[dir='rtl'] .ea-story-card {
+  margin-left: 0;
+  margin-right: -48px;
+}
+
+.ea-gold-rule {
+  width: 54px;
+  height: 1px;
+  background-color: var(--ea-gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+[dir='rtl'] .ea-gold-rule {
+  transform-origin: right center;
+}
+
+.ea-reveal.is-visible .ea-gold-rule {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   SECTION 03 – Our Philosophy (3 Staggered Editorial Cards)
+   ========================================================================== */
+.ea-philosophy-section {
+  background-color: var(--ea-bg-white);
+  padding: 5.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.ea-watermark-philosophy {
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.ea-philosophy-card {
+  background-color: var(--ea-bg-ivory);
+  border: 1px solid var(--ea-border-subtle);
+  padding: 2.75rem 2rem 2.4rem;
+  height: 100%;
+  text-align: center;
+  box-shadow: var(--ea-shadow-card);
+  transition: transform var(--ea-transition), box-shadow var(--ea-transition);
+}
+
+.ea-philosophy-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--ea-shadow-panel);
+}
+
+.ea-stagger-1 { transition-delay: 0.05s; }
+.ea-stagger-2 { transition-delay: 0.18s; }
+.ea-stagger-3 { transition-delay: 0.31s; }
+
+.ea-philosophy-num {
+  font-family: var(--ea-font-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  color: var(--ea-gold);
+  margin-bottom: 0.6rem;
+}
+
+.ea-philosophy-icon {
+  font-size: 1.85rem;
+  color: var(--ea-gold);
+  margin-bottom: 1rem;
+  display: inline-flex;
+}
+
+/* ==========================================================================
+   SECTION 04 – The EliteAssist Experience (Left Overlapping Panel)
+   ========================================================================== */
+.ea-experience-section {
+  background-color: var(--ea-bg-blush);
+  padding: 5.5rem 0;
+}
+
+.ea-exp-wrapper {
+  display: flex;
+  align-items: center;
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.ea-exp-panel {
+  flex: 0 0 48%;
+  margin-right: -8%;
+  background-color: var(--ea-bg-white);
+  padding: 3.1rem 2.8rem;
+  position: relative;
+  z-index: 3;
+  box-shadow: var(--ea-shadow-panel);
+  text-align: center;
+}
+
+[dir='rtl'] .ea-exp-panel {
+  margin-right: 0;
+  margin-left: -8%;
+}
+
+.ea-exp-media {
+  flex: 0 0 60%;
+  height: 440px;
+  overflow: hidden;
+  box-shadow: var(--ea-shadow-card);
+  position: relative;
+  z-index: 2;
+}
+
+.ea-exp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s ease;
+}
+
+.ea-exp-wrapper:hover .ea-exp-media img {
+  transform: scale(1.03);
+}
+
+.ea-panel-diamond-motif {
+  width: 34px;
+  height: 34px;
+  color: var(--ea-gold);
+  margin: 0 auto 1rem;
+}
+
+/* ==========================================================================
+   SECTION 05 – How We Make It Happen (Interactive 4-Stage Process)
+   ========================================================================== */
+.ea-process-section {
+  background-color: var(--ea-bg-white);
+  padding: 5.5rem 0;
+}
+
+.ea-process-timeline {
+  position: relative;
+  margin-top: 3rem;
+}
+
+.ea-process-track {
+  position: absolute;
+  top: 28px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background-color: var(--ea-border-light);
+  z-index: 1;
+}
+
+.ea-process-progress {
+  height: 100%;
+  width: 0%;
+  background-color: var(--ea-gold);
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ea-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.ea-process-step {
+  text-align: center;
+  padding: 0 0.75rem;
+  cursor: pointer;
+}
+
+.ea-step-marker {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.ea-step-diamond {
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--ea-gold);
+  background-color: var(--ea-bg-white);
+  transform: rotate(45deg);
+  transition: background-color 0.3s ease, transform 0.35s ease, box-shadow 0.3s ease;
+}
+
+.ea-step-num {
+  position: relative;
+  z-index: 2;
+  font-family: var(--ea-font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ea-gold);
+  transition: color 0.3s ease;
+}
+
+.ea-process-step.is-active .ea-step-diamond,
+.ea-process-step:hover .ea-step-diamond {
+  background-color: var(--ea-gold);
+  transform: rotate(45deg) scale(1.08);
+  box-shadow: 0 8px 20px rgba(184, 149, 90, 0.25);
+}
+
+.ea-process-step.is-active .ea-step-num,
+.ea-process-step:hover .ea-step-num {
+  color: #ffffff;
+}
+
+.ea-step-title {
+  font-family: var(--ea-font-serif);
+  font-size: 1.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.ea-step-desc {
+  font-size: 0.86rem;
+  color: var(--ea-text-secondary);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   SECTION 06 – Our Service Commitment (Split-Screen Editorial)
+   ========================================================================== */
+.ea-service-commitment-section {
+  background-color: var(--ea-bg-ivory);
+  padding: 5.5rem 0;
+  position: relative;
+}
+
+.ea-split-media-wrap {
+  position: relative;
+  padding: 1.25rem 0 0 1.25rem;
+}
+
+.ea-split-frame {
+  height: 490px;
+  overflow: hidden;
+  box-shadow: var(--ea-shadow-panel);
+  position: relative;
+  z-index: 2;
+}
+
+.ea-split-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s ease;
+}
+
+.ea-split-media-wrap:hover .ea-split-frame img {
+  transform: scale(1.04);
+}
+
+.ea-split-gold-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 18px;
+  bottom: 18px;
+  border: 1px solid var(--ea-gold-soft);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ea-commitment-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.75rem 0 0;
+  border-top: 1px solid var(--ea-border-light);
+}
+
+.ea-commitment-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--ea-border-light);
+  font-family: var(--ea-font-serif);
+  font-size: 1.22rem;
+  color: var(--ea-text-primary);
+  transition: padding-left 0.25s ease, color 0.25s ease;
+}
+
+.ea-commitment-list li:hover {
+  padding-left: 6px;
+  color: var(--ea-gold);
+}
+
+[dir='rtl'] .ea-commitment-list li:hover {
+  padding-left: 0;
+  padding-right: 6px;
+}
+
+.ea-bullet-diamond {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--ea-gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  background-color: var(--ea-gold-soft);
+}
+
+/* ==========================================================================
+   SECTION 07 – A Glimpse Into Our World (Fresh Asymmetric Collage)
+   ========================================================================== */
+.ea-world-section {
+  background-color: var(--ea-bg-blush);
+  padding: 5.5rem 0;
+}
+
+.ea-world-collage {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.ea-world-item {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ea-bg-ivory);
+}
+
+.ea-world-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ea-world-item:hover img {
+  transform: scale(1.06);
+}
+
+.ea-world-1 {
+  grid-column: span 4;
+  grid-row: span 2;
+  height: 472px;
+}
+.ea-world-2 {
+  grid-column: span 5;
+  height: 230px;
+}
+.ea-world-3 {
+  grid-column: span 3;
+  height: 230px;
+}
+.ea-world-4 {
+  grid-column: span 3;
+  height: 230px;
+}
+.ea-world-5 {
+  grid-column: span 5;
+  height: 230px;
+}
+
+.ea-world-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.6rem 1rem 0.75rem;
+  background: linear-gradient(to top, rgba(20, 16, 13, 0.72), transparent);
+  color: #ffffff;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.ea-world-item:hover .ea-world-caption {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   SECTION 08 – About Page CTA
+   ========================================================================== */
+.ea-about-cta-section {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #25211d;
+}
+
+.ea-about-cta-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.8);
+}
+
+.ea-about-cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 15, 12, 0.38) 0%,
+    rgba(18, 15, 12, 0.52) 100%
+  );
+}
+
+.ea-about-cta-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 4.5rem 1.5rem;
+  max-width: 700px;
+}
+
+.ea-about-cta-content .ea-section-title {
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.ea-about-cta-content .ea-lead {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   Responsive Rules for About Page
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .ea-story-card {
+    margin-left: 0;
+    margin-top: -36px;
+    padding: 2.2rem 1.8rem;
+  }
+
+  [dir='rtl'] .ea-story-card {
+    margin-right: 0;
+  }
+
+  .ea-exp-wrapper {
+    flex-direction: column-reverse;
+  }
+
+  .ea-exp-media {
+    width: 100%;
+    flex: none;
+    height: 320px;
+  }
+
+  .ea-exp-panel {
+    width: 90%;
+    flex: none;
+    margin-right: 0;
+    margin-top: -48px;
+    padding: 2.3rem 1.8rem;
+  }
+
+  [dir='rtl'] .ea-exp-panel {
+    margin-left: 0;
+  }
+
+  .ea-process-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-left: 2.75rem;
+  }
+
+  .ea-process-track {
+    top: 28px;
+    bottom: 28px;
+    left: 27px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .ea-process-progress {
+    width: 100% !important;
+    height: 100%;
+  }
+
+  .ea-process-step {
+    text-align: left;
+    position: relative;
+    padding: 0;
+  }
+
+  .ea-step-marker {
+    position: absolute;
+    left: -2.75rem;
+    top: -4px;
+    margin: 0;
+    width: 44px;
+    height: 44px;
+  }
+
+  .ea-world-collage {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .ea-world-1 {
+    grid-column: span 2;
+    grid-row: span 1;
+    height: 260px;
+  }
+
+  .ea-world-2,
+  .ea-world-3,
+  .ea-world-4,
+  .ea-world-5 {
+    grid-column: span 1;
+    height: 185px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ea-story-frame,
+  .ea-split-frame {
+    height: 320px;
+  }
+
+  .ea-about-cta-section {
+    min-height: 390px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ea-hero-stagger,
+  .ea-float-ornament {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ea-clip-reveal,
+  .ea-gold-rule,
+  .ea-process-progress {
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

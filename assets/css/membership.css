@@ -1,0 +1,412 @@
+/* ==========================================================================
+   EliteAssist – Membership Listing Page Styles
+   Editorial luxury pricing cards, comparison table, and process timeline
+   ========================================================================== */
+
+/* Introduction Section */
+.ea-mem-intro {
+  background-color: var(--ea-bg-blush);
+  padding: 4.5rem 0 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ea-mem-intro-wrap {
+  position: relative;
+  padding: 0 1.25rem 1.25rem 0;
+}
+
+.ea-mem-intro-frame {
+  height: 400px;
+  overflow: hidden;
+  box-shadow: var(--ea-shadow-panel);
+  position: relative;
+  z-index: 2;
+}
+
+.ea-mem-intro-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s ease;
+}
+
+.ea-mem-intro-wrap:hover .ea-mem-intro-frame img {
+  transform: scale(1.04);
+}
+
+.ea-mem-intro-border {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 0;
+  bottom: 0;
+  border: 1px solid var(--ea-gold-soft);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ea-mem-diamond {
+  width: 74px;
+  height: 74px;
+  position: absolute;
+  bottom: -18px;
+  right: -12px;
+  color: var(--ea-gold);
+  z-index: 3;
+}
+
+.ea-gold-rule-sm {
+  width: 54px;
+  height: 1px;
+  background-color: var(--ea-gold);
+}
+
+/* ==========================================================================
+   Pricing Section & Billing Toggle
+   ========================================================================== */
+.ea-pricing-section {
+  background-color: var(--ea-bg-white);
+  padding: 5.5rem 0;
+}
+
+.ea-billing-toggle-wrap {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ea-border-light);
+  background-color: var(--ea-bg-ivory);
+  padding: 4px;
+  margin-bottom: 1rem;
+}
+
+.ea-billing-btn {
+  border: none;
+  background: transparent;
+  color: var(--ea-text-secondary);
+  font-family: var(--ea-font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.35rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.ea-billing-btn.is-active {
+  background-color: var(--ea-gold);
+  color: #ffffff;
+}
+
+.ea-proposed-note {
+  font-size: 0.78rem;
+  color: var(--ea-text-muted);
+  letter-spacing: 0.03em;
+}
+
+/* 3-Column Editorial Membership Grid */
+.ea-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  margin-top: 2.75rem;
+}
+
+.ea-plan-card {
+  position: relative;
+  background-color: var(--ea-bg-ivory);
+  border: 1px solid var(--ea-border-subtle);
+  padding: 2.4rem 2rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--ea-shadow-card);
+  transition: transform var(--ea-transition), box-shadow var(--ea-transition), border-color var(--ea-transition);
+}
+
+.ea-plan-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ea-shadow-panel);
+  border-color: var(--ea-gold-soft);
+}
+
+/* Recommended Plan Highlight (Premium) */
+.ea-plan-card.is-recommended {
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-gold);
+  box-shadow: var(--ea-shadow-panel);
+}
+
+/* Signature Refined Premium Treatment */
+.ea-plan-card.is-signature {
+  background-color: var(--ea-bg-footer);
+  color: var(--ea-text-light);
+  border: 1px solid var(--ea-gold);
+}
+
+.ea-plan-card.is-signature .ea-plan-name,
+.ea-plan-card.is-signature .ea-plan-price,
+.ea-plan-card.is-signature .ea-plan-allowance {
+  color: #ffffff;
+}
+
+.ea-plan-card.is-signature .ea-plan-pos,
+.ea-plan-card.is-signature .ea-plan-period,
+.ea-plan-card.is-signature .ea-plan-benefits li {
+  color: rgba(245, 241, 237, 0.82);
+}
+
+.ea-plan-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--ea-gold);
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.9rem;
+  white-space: nowrap;
+}
+
+.ea-plan-header {
+  text-align: center;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--ea-border-light);
+  margin-bottom: 1.35rem;
+}
+
+.ea-plan-num {
+  font-family: var(--ea-font-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: var(--ea-gold);
+  margin-bottom: 0.35rem;
+}
+
+.ea-plan-name {
+  font-family: var(--ea-font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  margin-bottom: 0.4rem;
+  color: var(--ea-text-primary);
+}
+
+.ea-plan-pos {
+  font-size: 0.82rem;
+  color: var(--ea-text-secondary);
+  min-height: 2.6em;
+  margin-bottom: 1.1rem;
+}
+
+.ea-plan-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: opacity 0.2s ease;
+}
+
+.ea-plan-price {
+  font-family: var(--ea-font-serif);
+  font-size: 2.35rem;
+  font-weight: 500;
+  color: var(--ea-text-primary);
+  line-height: 1;
+}
+
+.ea-plan-period {
+  font-size: 0.78rem;
+  color: var(--ea-text-muted);
+}
+
+.ea-plan-savings {
+  font-size: 0.72rem;
+  color: var(--ea-gold);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  margin-top: 0.4rem;
+  min-height: 1.2em;
+}
+
+.ea-plan-allowance {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ea-text-primary);
+  text-align: center;
+  background-color: rgba(184, 149, 90, 0.09);
+  border: 1px solid var(--ea-border-light);
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.ea-plan-benefits {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.75rem;
+}
+
+.ea-plan-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.83rem;
+  color: var(--ea-text-secondary);
+  margin-bottom: 0.55rem;
+  line-height: 1.5;
+}
+
+.ea-plan-bullet {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--ea-gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  margin-top: 0.45rem;
+}
+
+/* ==========================================================================
+   Comparison Table
+   ========================================================================== */
+.ea-comparison-section {
+  background-color: var(--ea-bg-blush);
+  padding: 5.5rem 0;
+}
+
+.ea-comparison-wrap {
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-border-light);
+  box-shadow: var(--ea-shadow-panel);
+  overflow-x: auto;
+}
+
+.ea-comparison-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+
+.ea-comparison-table th,
+.ea-comparison-table td {
+  padding: 0.95rem 0.9rem;
+  border-bottom: 1px solid var(--ea-border-subtle);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.ea-comparison-table th:first-child,
+.ea-comparison-table td:first-child {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ea-text-primary);
+  padding-left: 1.35rem;
+  min-width: 210px;
+}
+
+[dir='rtl'] .ea-comparison-table th:first-child,
+[dir='rtl'] .ea-comparison-table td:first-child {
+  text-align: right;
+  padding-left: 0.9rem;
+  padding-right: 1.35rem;
+}
+
+.ea-comparison-table thead th {
+  font-family: var(--ea-font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  background-color: var(--ea-bg-ivory);
+  color: var(--ea-text-primary);
+  border-bottom: 1px solid var(--ea-gold-soft);
+}
+
+.ea-comparison-table thead th.is-recommended-col {
+  color: var(--ea-gold);
+}
+
+.ea-comparison-table tbody tr:hover {
+  background-color: rgba(184, 149, 90, 0.05);
+}
+
+.ea-scroll-hint {
+  font-size: 0.74rem;
+  color: var(--ea-text-muted);
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Expectations / What Counts as a Request
+   ========================================================================== */
+.ea-expectations-section {
+  background-color: var(--ea-bg-white);
+  padding: 5.5rem 0;
+}
+
+.ea-expectation-item {
+  border-left: 2px solid var(--ea-gold);
+  padding: 0.4rem 0 0.4rem 1.25rem;
+  height: 100%;
+}
+
+[dir='rtl'] .ea-expectation-item {
+  border-left: none;
+  border-right: 2px solid var(--ea-gold);
+  padding: 0.4rem 1.25rem 0.4rem 0;
+}
+
+/* ==========================================================================
+   Membership Benefits (6 Editorial Themes)
+   ========================================================================== */
+.ea-mem-benefits-section {
+  background-color: var(--ea-bg-blush);
+  padding: 5.5rem 0;
+}
+
+.ea-mem-benefit-card {
+  background-color: var(--ea-bg-white);
+  border: 1px solid var(--ea-border-subtle);
+  padding: 2.2rem 1.75rem;
+  height: 100%;
+  box-shadow: var(--ea-shadow-card);
+  transition: transform var(--ea-transition), border-color var(--ea-transition);
+}
+
+.ea-mem-benefit-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ea-gold);
+}
+
+/* ==========================================================================
+   How Membership Works (4-Step Timeline)
+   ========================================================================== */
+.ea-mem-how-section {
+  background-color: var(--ea-bg-white);
+  padding: 5.5rem 0;
+}
+
+/* ==========================================================================
+   Responsive Rules
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .ea-plans-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ea-mem-intro-frame {
+    height: 290px;
+  }
+
+  .ea-plans-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ea-billing-btn {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.66rem;
+  }
+}

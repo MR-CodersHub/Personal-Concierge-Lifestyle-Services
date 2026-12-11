@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <meta name="description" content="Explore detailed EliteAssist membership plan allowances, benefits, and proposed INR billing." />
+  <title>Membership Details | EliteAssist – Personal Concierge &amp; Lifestyle Management</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Shared & Membership Details Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <link rel="stylesheet" href="assets/css/services.css" />
+  <link rel="stylesheet" href="assets/css/service-details.css" />
+  <link rel="stylesheet" href="assets/css/membership.css" />
+  <link rel="stylesheet" href="assets/css/membership-details.css" />
+  <link rel="stylesheet" href="assets/css/global-effects.css" />
+</head>
+<body data-page="membership">
+  <!-- Reusable Navbar -->
+  <div id="navbar-container"></div>
+
+  <main>
+    <!-- Invalid / Missing Plan Fallback -->
+    <section class="ea-not-found-section d-none" id="eaPlanNotFound" aria-label="Membership Plan Not Found">
+      <div class="container text-center">
+        <div class="mx-auto p-5 bg-white ea-corner-frame" style="max-width: 580px; box-shadow: var(--ea-shadow-panel);">
+          <div class="ea-corner-inner"></div>
+          <p class="ea-eyebrow mb-2">PLAN NOT FOUND</p>
+          <h1 class="ea-section-title mb-3">We Could Not Locate That Membership</h1>
+          <p class="ea-lead mb-4">
+            The requested membership plan could not be found. Please view our six membership tiers to compare options.
+          </p>
+          <a href="membership.html" class="btn ea-btn-gold">Return to All Memberships</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Membership Content Wrapper -->
+    <div id="eaMembershipDetailContent">
+      <!-- SECTION 01 – MEMBERSHIP DETAILS HERO -->
+      <section class="ea-hero-section" aria-label="Membership Plan Hero">
+        <div class="ea-hero-wrapper">
+          <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+            <defs>
+              <clipPath id="ea-hero-clip" clipPathUnits="objectBoundingBox">
+                <path d="M 0 0 L 1 0 L 1 0.72 C 1 0.855 0.915 0.915 0.78 0.915 L 0.60 0.915 C 0.552 0.915 0.522 0.952 0.50 0.988 C 0.478 0.952 0.448 0.915 0.40 0.915 L 0.22 0.915 C 0.085 0.915 0 0.855 0 0.72 Z" />
+              </clipPath>
+            </defs>
+          </svg>
+
+          <div class="ea-hero-media-frame">
+            <img src="" alt="" class="ea-hero-img" id="mdHeroImg" />
+            <div class="ea-hero-overlay"></div>
+          </div>
+
+          <svg class="ea-hero-border-svg" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M 0 0.72 C 0 0.855 0.085 0.915 0.22 0.915 L 0.40 0.915 C 0.448 0.915 0.478 0.952 0.50 0.988 C 0.522 0.952 0.552 0.915 0.60 0.915 L 0.78 0.915 C 0.915 0.915 1 0.855 1 0.72"
+              fill="none"
+              stroke="var(--ea-gold)"
+              stroke-width="2"
+              stroke-linejoin="round"
+              vector-effect="non-scaling-stroke"
+            />
+          </svg>
+
+          <div class="ea-hero-content">
+            <nav class="ea-breadcrumb" aria-label="Breadcrumb">
+              <a href="index.html">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="membership.html">Membership</a>
+              <span aria-hidden="true">/</span>
+              <span class="ea-crumb-current" id="mdCrumbPlan"></span>
+            </nav>
+            <p class="ea-hero-eyebrow" id="mdHeroEyebrow"></p>
+            <h1 class="ea-hero-title" id="mdHeroTitle"></h1>
+            <p class="ea-hero-service-subtitle" id="mdHeroSubtitle"></p>
+            <p class="ea-hero-subtitle mb-3" id="mdHeroDesc"></p>
+            <div class="ea-md-hero-price">
+              <strong id="mdHeroPrice"></strong>
+              <span>/ month (proposed)</span>
+            </div>
+            <div class="ea-hero-actions">
+              <a href="request-assistance.html" class="btn ea-btn-gold" id="mdHeroCta">Enquire About This Plan</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02 – DETAILED PLAN OVERVIEW -->
+      <section class="ea-md-overview">
+        <div class="container">
+          <div class="row align-items-center justify-content-between gy-5">
+            <div class="col-12 col-lg-5 ea-reveal">
+              <p class="ea-eyebrow mb-2">PLAN OVERVIEW</p>
+              <h2 class="ea-section-title mb-3" id="mdOverviewHeading"></h2>
+              <div class="ea-gold-divider mb-4"></div>
+              <p class="ea-lead mb-0" id="mdOverviewText"></p>
+
+              <div class="ea-md-meta-box">
+                <div class="ea-md-meta-row">
+                  <span class="ea-md-meta-label">Monthly Allowance</span>
+                  <span class="ea-md-meta-val" id="mdMetaAllowance"></span>
+                </div>
+                <div class="ea-md-meta-row">
+                  <span class="ea-md-meta-label">Coordination</span>
+                  <span class="ea-md-meta-val" id="mdMetaCoordinator"></span>
+                </div>
+                <div class="ea-md-meta-row">
+                  <span class="ea-md-meta-label">Priority</span>
+                  <span class="ea-md-meta-val" id="mdMetaPriority"></span>
+                </div>
+                <div class="ea-md-meta-row">
+                  <span class="ea-md-meta-label">Billing Options</span>
+                  <span class="ea-md-meta-val" id="mdMetaBilling"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6 ea-reveal">
+              <div class="ea-sd-overview-media">
+                <div class="ea-sd-overview-frame">
+                  <img src="" alt="" id="mdOverviewImg" />
+                </div>
+                <div class="ea-sd-offset-border" aria-hidden="true"></div>
+                <svg class="ea-sd-ornament" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M45 5L85 45L45 85L5 45L45 5Z" stroke="currentColor" stroke-width="1.2" fill="var(--ea-bg-blush)" fill-opacity="0.72" />
+                  <path d="M45 18L72 45L45 72L18 45L45 18Z" stroke="currentColor" stroke-width="1" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03 – COMPLETE MEMBERSHIP BENEFITS -->
+      <section class="ea-md-benefits">
+        <div class="container">
+          <div class="text-center mb-5 ea-reveal">
+            <p class="ea-eyebrow mb-2">INCLUDED PRIVILEGES</p>
+            <h2 class="ea-section-title">Complete Membership Benefits</h2>
+          </div>
+          <div class="row g-4 ea-reveal" id="mdBenefitsGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 04 – MEMBERSHIP ALLOWANCE DETAILS -->
+      <section class="ea-md-allowance">
+        <div class="container">
+          <div class="text-center mb-5 ea-reveal">
+            <p class="ea-eyebrow mb-2">CLEAR TERMS</p>
+            <h2 class="ea-section-title">Membership Allowance Details</h2>
+          </div>
+          <div class="row g-4 ea-reveal" id="mdAllowanceGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 05 – WHO IS THIS PLAN FOR? -->
+      <section class="ea-md-ideal">
+        <div class="container">
+          <div class="ea-md-ideal-box ea-corner-frame ea-reveal">
+            <div class="ea-corner-inner"></div>
+            <p class="ea-eyebrow mb-2">IDEAL MEMBERSHIP FIT</p>
+            <h2 class="ea-section-title mb-3" id="mdIdealTitle"></h2>
+            <p class="ea-lead mb-0" id="mdIdealText"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06 – MEMBERSHIP PRICING & BILLING -->
+      <section class="ea-md-billing">
+        <div class="container">
+          <div class="ea-md-billing-card ea-corner-frame ea-reveal">
+            <div class="ea-corner-inner"></div>
+            <p class="ea-eyebrow mb-2">PROPOSED LAUNCH PRICING</p>
+            <h2 class="ea-section-title mb-3">Membership Pricing &amp; Billing</h2>
+
+            <div class="ea-billing-toggle-wrap mb-4" role="group" aria-label="Plan billing frequency">
+              <button type="button" class="ea-billing-btn ea-md-billing-btn is-active" data-billing="monthly" aria-pressed="true">
+                Monthly
+              </button>
+              <button type="button" class="ea-billing-btn ea-md-billing-btn" data-billing="annual" aria-pressed="false">
+                Annual &ndash; Save ~16.7%
+              </button>
+            </div>
+
+            <div class="mb-2">
+              <span class="ea-md-price-display" id="mdBillingPrice"></span>
+              <span class="ea-plan-period ms-1" id="mdBillingPeriod"></span>
+            </div>
+            <p class="small text-muted mb-3" id="mdBillingSavings"></p>
+            <p class="ea-plan-allowance mx-auto mb-3" style="max-width: 420px;" id="mdBillingAllowance"></p>
+            <p class="small ea-muted-text mb-0" id="mdBillingNote"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 07 – FREQUENTLY ASKED QUESTIONS -->
+      <section class="ea-sd-faq">
+        <div class="container">
+          <div class="text-center mb-5 ea-reveal">
+            <p class="ea-eyebrow mb-2">QUESTIONS &amp; CLARITY</p>
+            <h2 class="ea-section-title">Frequently Asked Questions</h2>
+          </div>
+          <div class="accordion ea-accordion mx-auto ea-reveal" id="eaMembershipFaqAccordion" style="max-width: 820px;"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 08 – RELATED MEMBERSHIP PLANS -->
+      <section class="ea-md-related">
+        <div class="container">
+          <div class="text-center mb-5 ea-reveal">
+            <p class="ea-eyebrow mb-2">EXPLORE OTHER TIERS</p>
+            <h2 class="ea-section-title">Related Membership Plans</h2>
+          </div>
+          <div class="row g-4 ea-reveal" id="mdRelatedGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 09 – FINAL MEMBERSHIP ENQUIRY CTA -->
+      <section class="ea-services-cta">
+        <img src="" alt="" class="ea-services-cta-bg" id="mdCtaBg" />
+        <div class="ea-services-cta-overlay"></div>
+        <div class="ea-services-cta-content ea-reveal">
+          <h2 class="ea-section-title mb-3" id="mdCtaTitle"></h2>
+          <p class="ea-lead mb-4" id="mdCtaDesc"></p>
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="request-assistance.html" class="btn ea-btn-gold" id="mdCtaBtn">Enquire About This Membership</a>
+            <a href="membership.html" class="btn ea-btn-ivory">Compare All Memberships</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Reusable Footer -->
+  <div id="footer-container"></div>
+
+  <!-- Bootstrap 5 Bundle & Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="components/navbar.js"></script>
+  <script src="components/footer.js"></script>
+  <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/data/membership-data.js"></script>
+  <script src="assets/js/membership-details.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/global-effects.js"></script>
+</body>
+</html>
